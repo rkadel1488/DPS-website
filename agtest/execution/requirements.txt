@@ -1,0 +1,8 @@
+# Core Execution Dependencies
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Google Workspace / Cloud Deliverables (as referenced in agents.md)
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.1
+google-auth-oauthlib>=1.1.0
