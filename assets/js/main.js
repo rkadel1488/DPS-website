@@ -136,6 +136,8 @@ function initHeroSlider() {
   }
 
   function startTimer() {
+    clearInterval(timer); // a second timer would double the slide speed
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     timer = setInterval(nextSlide, interval);
   }
 
@@ -386,6 +388,11 @@ function initBackgroundVideo() {
 
   bgVideos.forEach(video => {
     video.muted = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.autoplay = false;
+      video.pause();
+      return;
+    }
     const attemptPlay = () => {
       video.play().catch(() => {
         // Autoplay policy prevented playback, attach user event listeners
