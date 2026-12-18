@@ -205,26 +205,26 @@
           <h3 style="margin: 0.5rem 0 1.25rem;">Send Us a Message / Parent Feedback</h3>
           <p style="margin-bottom: 1.5rem; font-size: 0.9375rem;">Have questions regarding admissions, transport routes, or academic curriculum? Drop us a note:</p>
 
-          <form onsubmit="event.preventDefault(); alert('Thank you for reaching out to DPS Biratnagar. Your message has been received and our office will get in touch promptly.'); this.reset();">
+          <form method="post" data-form="Contact" data-success="Thank you for reaching out to DPS Biratnagar. Your message has been received and our office will get in touch promptly.">
             <div class="form-row-2">
               <div class="form-group">
                 <label>Your Full Name *</label>
-                <input type="text" class="form-input" placeholder="Full name" required>
+                <input type="text" name="Name" class="form-input" placeholder="Full name" required>
               </div>
               <div class="form-group">
                 <label>Contact Phone Number *</label>
-                <input type="tel" class="form-input" placeholder="+977 98XXXXXXXX" required>
+                <input type="tel" name="Phone" class="form-input" placeholder="+977 98XXXXXXXX" required>
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
                 <label>Email Address</label>
-                <input type="email" class="form-input" placeholder="name@example.com">
+                <input type="email" name="Email" class="form-input" placeholder="name@example.com">
               </div>
               <div class="form-group">
                 <label>Inquiry Nature *</label>
-                <select class="form-select" required>
+                <select name="Topic" class="form-select" required>
                   <option value="admission">Admission Enquiry</option>
                   <option value="transport">Bus Route &amp; Transport</option>
                   <option value="hostel">Hostel Accommodation</option>
@@ -236,7 +236,7 @@
 
             <div class="form-group">
               <label>Message Content *</label>
-              <textarea class="form-textarea" placeholder="Write your questions or feedback here in detail..." required></textarea>
+              <textarea name="Message" class="form-textarea" placeholder="Write your questions or feedback here in detail..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">

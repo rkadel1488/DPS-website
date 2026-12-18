@@ -1226,15 +1226,15 @@
       </div>
 
       <div class="admission-form-wrap" style="max-width: 860px; margin: 0 auto;">
-        <form id="admissionInquiryForm">
+        <form id="admissionInquiryForm" method="post" data-form="Admissions" data-success="Thank you for your interest in Delhi Public School, Biratnagar! Your inquiry has been recorded. Our Admissions Office will contact you within 24 hours with instructions for the entrance assessment and campus visit.">
           <div class="form-row-2">
             <div class="form-group">
               <label for="studentName">Student's Full Name *</label>
-              <input type="text" id="studentName" class="form-input" placeholder="e.g. Aarav Sharma" required>
+              <input type="text" id="studentName" name="Student name" class="form-input" placeholder="e.g. Aarav Sharma" required>
             </div>
             <div class="form-group">
               <label for="admissionGrade">Grade Applied For *</label>
-              <select id="admissionGrade" class="form-select" required>
+              <select id="admissionGrade" name="Grade" class="form-select" required>
                 <option value="" disabled selected>Select Grade</option>
                 <option value="preschool">Pre-School (Nursery / LKG / UKG)</option>
                 <option value="grade1">Grade I</option>
@@ -1251,22 +1251,22 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="parentName">Parent / Guardian Name *</label>
-              <input type="text" id="parentName" class="form-input" placeholder="e.g. Rajesh Sharma" required>
+              <input type="text" id="parentName" name="Parent or guardian" class="form-input" placeholder="e.g. Rajesh Sharma" required>
             </div>
             <div class="form-group">
               <label for="parentPhone">Contact Mobile Number *</label>
-              <input type="tel" id="parentPhone" class="form-input" placeholder="+977 98XXXXXXXX" required>
+              <input type="tel" id="parentPhone" name="Phone" class="form-input" placeholder="+977 98XXXXXXXX" required>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label for="parentEmail">Email Address</label>
-              <input type="email" id="parentEmail" class="form-input" placeholder="parent@example.com">
+              <input type="email" id="parentEmail" name="Email" class="form-input" placeholder="parent@example.com">
             </div>
             <div class="form-group">
               <label for="curriculumChoice">Preferred Curriculum *</label>
-              <select id="curriculumChoice" class="form-select" required>
+              <select id="curriculumChoice" name="Curriculum" class="form-select" required>
                 <option value="cbse">CBSE (Central Board of Secondary Education)</option>
                 <option value="nepalboard">Nepal Board (Government of Nepal)</option>
               </select>
@@ -1277,23 +1277,23 @@
             <label>Child Readiness Confirmation</label>
             <div class="checklist-grid">
               <label class="checklist-item">
-                <input type="checkbox" checked> Age-appropriate physical mobility
+                <input type="checkbox" name="Readiness" value="mobility" checked> Age-appropriate physical mobility
               </label>
               <label class="checklist-item">
-                <input type="checkbox" checked> Verbal self-expression of needs
+                <input type="checkbox" name="Readiness" value="self-expression" checked> Verbal self-expression of needs
               </label>
               <label class="checklist-item">
-                <input type="checkbox" checked> Basic self-help &amp; hygiene habits
+                <input type="checkbox" name="Readiness" value="self-help and hygiene" checked> Basic self-help &amp; hygiene habits
               </label>
               <label class="checklist-item">
-                <input type="checkbox" checked> Sociable and enjoys group activities
+                <input type="checkbox" name="Readiness" value="sociable" checked> Sociable and enjoys group activities
               </label>
             </div>
           </div>
 
           <div class="form-group">
             <label for="enquiryMessage">Additional Questions or Notes</label>
-            <textarea id="enquiryMessage" class="form-textarea" placeholder="Provide any previous school history or specific requirements..."></textarea>
+            <textarea id="enquiryMessage" name="Notes" class="form-textarea" placeholder="Provide any previous school history or specific requirements..."></textarea>
           </div>
 
           <button type="submit" class="btn btn-accent btn-lg" style="width: 100%;">
@@ -1429,8 +1429,8 @@
 
           <div class="footer-newsletter" style="margin-top: 1.5rem;">
             <p>Subscribe for academic updates &amp; announcements:</p>
-            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to DPS Biratnagar updates!'); this.reset();">
-              <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+            <form class="newsletter-form" method="post" data-form="Newsletter" data-success="Thank you for subscribing to DPS Biratnagar updates!">
+              <input type="email" name="Email" class="newsletter-input" placeholder="Enter your email" required>
               <button type="submit" class="btn btn-accent btn-sm">Subscribe</button>
             </form>
           </div>

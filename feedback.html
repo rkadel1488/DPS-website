@@ -172,15 +172,15 @@
             <p style="color: var(--text-muted); font-size: 0.95rem;">Please complete the form below. Your insights help us serve our students and parent community better.</p>
           </div>
 
-          <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+          <form id="feedbackForm" method="post" data-form="Feedback">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
               <div>
                 <label for="fbName" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Full Name *</label>
-                <input type="text" id="fbName" required class="form-input" placeholder="e.g. Rahul Sharma" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit;">
+                <input type="text" id="fbName" name="Name" required class="form-input" placeholder="e.g. Rahul Sharma" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit;">
               </div>
               <div>
                 <label for="fbAddress" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Address / Location *</label>
-                <input type="text" id="fbAddress" required class="form-input" placeholder="e.g. Biratnagar-5" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit;">
+                <input type="text" id="fbAddress" name="Address" required class="form-input" placeholder="e.g. Biratnagar-5" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit;">
               </div>
             </div>
 
@@ -189,10 +189,10 @@
               <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: 0.95rem;">Is this your first visit to our school website?</label>
               <div style="display: flex; gap: 2rem;">
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
-                  <input type="radio" name="firstVisit" value="Yes" checked> Yes
+                  <input type="radio" name="First visit" value="Yes" checked> Yes
                 </label>
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
-                  <input type="radio" name="firstVisit" value="No"> No
+                  <input type="radio" name="First visit" value="No"> No
                 </label>
               </div>
             </div>
@@ -202,15 +202,15 @@
               <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: 0.95rem;">Did you find what you needed?</label>
               <div style="display: flex; gap: 2rem; margin-bottom: 0.75rem;">
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
-                  <input type="radio" name="foundNeeded" value="Yes" checked onchange="toggleMissing(false)"> Yes
+                  <input type="radio" name="Found what they needed" value="Yes" checked onchange="toggleMissing(false)"> Yes
                 </label>
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
-                  <input type="radio" name="foundNeeded" value="No" onchange="toggleMissing(true)"> No
+                  <input type="radio" name="Found what they needed" value="No" onchange="toggleMissing(true)"> No
                 </label>
               </div>
               <div id="missingContainer" style="display: none; margin-top: 0.75rem;">
                 <label for="fbMissing" style="display: block; font-weight: 500; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--text-muted);">What information were you seeking?</label>
-                <textarea id="fbMissing" rows="2" class="form-textarea" placeholder="Help us understand what was missing..." style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem;"></textarea>
+                <textarea id="fbMissing" name="What was missing" rows="2" class="form-textarea" placeholder="Help us understand what was missing..." style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem;"></textarea>
               </div>
             </div>
 
@@ -219,19 +219,19 @@
               <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: 0.95rem;">How easy was it to find information?</label>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem;">
                 <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
-                  <input type="radio" name="easeOfUse" value="Very Easy" checked> Very Easy
+                  <input type="radio" name="Ease of use" value="Very Easy" checked> Very Easy
                 </label>
                 <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
-                  <input type="radio" name="easeOfUse" value="Easy"> Easy
+                  <input type="radio" name="Ease of use" value="Easy"> Easy
                 </label>
                 <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
-                  <input type="radio" name="easeOfUse" value="Neutral"> Neutral
+                  <input type="radio" name="Ease of use" value="Neutral"> Neutral
                 </label>
                 <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
-                  <input type="radio" name="easeOfUse" value="Difficult"> Difficult
+                  <input type="radio" name="Ease of use" value="Difficult"> Difficult
                 </label>
                 <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
-                  <input type="radio" name="easeOfUse" value="Very Hard"> Very Hard
+                  <input type="radio" name="Ease of use" value="Very Hard"> Very Hard
                 </label>
               </div>
             </div>
@@ -239,13 +239,13 @@
             <!-- Detailed Message -->
             <div style="margin-bottom: 1.5rem;">
               <label for="fbMessage" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Detailed Message / Feedback *</label>
-              <textarea id="fbMessage" required rows="4" class="form-textarea" placeholder="Write your experience, thoughts, or inquiries..." style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;"></textarea>
+              <textarea id="fbMessage" name="Message" required rows="4" class="form-textarea" placeholder="Write your experience, thoughts, or inquiries..." style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;"></textarea>
             </div>
 
             <!-- Suggestions -->
             <div style="margin-bottom: 1.75rem;">
               <label for="fbSuggestions" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Suggestions for Us</label>
-              <textarea id="fbSuggestions" rows="3" class="form-textarea" placeholder="Any ideas or improvements you'd like to see?" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;"></textarea>
+              <textarea id="fbSuggestions" name="Suggestions" rows="3" class="form-textarea" placeholder="Any ideas or improvements you'd like to see?" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;"></textarea>
             </div>
 
             <!-- Submit Button -->
@@ -254,7 +254,7 @@
                 <i class="fa-solid fa-paper-plane" style="margin-right: 0.5rem;"></i> SEND FEEDBACK
               </button>
               <span style="color: var(--text-muted); font-size: 0.85rem;">
-                <i class="fa-solid fa-envelope-open-text" style="color: var(--dps-primary);"></i> Sent directly to: <strong>mrbdpsp@gmail.com</strong>
+                <i class="fa-solid fa-envelope-open-text" style="color: var(--dps-primary);"></i> Sent directly to: <strong>tn.dps2026@gmail.com</strong>
               </span>
             </div>
           </form>
@@ -394,8 +394,7 @@
       }
     }
 
-    function handleFeedbackSubmit(e) {
-      e.preventDefault();
+    function showFeedbackSuccess() {
       document.getElementById('feedbackForm').style.display = 'none';
       document.getElementById('feedbackSuccess').style.display = 'block';
     }

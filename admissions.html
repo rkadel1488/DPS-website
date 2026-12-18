@@ -227,24 +227,24 @@
       </div>
 
       <div class="admission-form-wrap" style="max-width: 860px; margin: 0 auto;">
-        <form id="admissionInquiryForm">
+        <form id="admissionInquiryForm" method="post" data-form="Admissions" data-success="Thank you for your interest in Delhi Public School, Biratnagar! Your inquiry has been recorded. Our Admissions Office will contact you within 24 hours with instructions for the entrance assessment and campus visit.">
           
           <h4 style="margin-bottom: 1.25rem; color: var(--dps-green-dark);"><i class="fa-solid fa-child"></i> 1. Student Particulars</h4>
           <div class="form-row-2">
             <div class="form-group">
               <label for="studentName">Student Full Name *</label>
-              <input type="text" id="studentName" class="form-input" placeholder="Full legal name" required>
+              <input type="text" id="studentName" name="Student name" class="form-input" placeholder="Full legal name" required>
             </div>
             <div class="form-group">
               <label for="studentDob">Date of Birth *</label>
-              <input type="date" id="studentDob" class="form-input" required>
+              <input type="date" id="studentDob" name="Date of birth" class="form-input" required>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label for="admissionGrade">Grade Applied For *</label>
-              <select id="admissionGrade" class="form-select" required>
+              <select id="admissionGrade" name="Grade" class="form-select" required>
                 <option value="" disabled selected>Choose class</option>
                 <option value="playgroup">Pre-school: Playgroup</option>
                 <option value="nursery">Pre-school: Nursery</option>
@@ -262,7 +262,7 @@
             </div>
             <div class="form-group">
               <label for="curriculumChoice">Curriculum Preference *</label>
-              <select id="curriculumChoice" class="form-select" required>
+              <select id="curriculumChoice" name="Curriculum" class="form-select" required>
                 <option value="cbse">CBSE (New Delhi)</option>
                 <option value="nepalboard">Nepal Board (SEE / NEB)</option>
               </select>
@@ -273,51 +273,51 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="fatherName">Father's / Guardian's Name *</label>
-              <input type="text" id="fatherName" class="form-input" placeholder="Father's full name" required>
+              <input type="text" id="fatherName" name="Parent or guardian" class="form-input" placeholder="Father's full name" required>
             </div>
             <div class="form-group">
               <label for="motherName">Mother's Name *</label>
-              <input type="text" id="motherName" class="form-input" placeholder="Mother's full name" required>
+              <input type="text" id="motherName" name="Mother" class="form-input" placeholder="Mother's full name" required>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label for="parentPhone">Primary Mobile Number *</label>
-              <input type="tel" id="parentPhone" class="form-input" placeholder="+977 98XXXXXXXX" required>
+              <input type="tel" id="parentPhone" name="Phone" class="form-input" placeholder="+977 98XXXXXXXX" required>
             </div>
             <div class="form-group">
               <label for="parentEmail">Email Address *</label>
-              <input type="email" id="parentEmail" class="form-input" placeholder="guardian@example.com" required>
+              <input type="email" id="parentEmail" name="Email" class="form-input" placeholder="guardian@example.com" required>
             </div>
           </div>
 
           <div class="form-group">
             <label for="homeAddress">Permanent / Current Residence Address *</label>
-            <input type="text" id="homeAddress" class="form-input" placeholder="Ward No, Street, City / Municipality, Province" required>
+            <input type="text" id="homeAddress" name="Address" class="form-input" placeholder="Ward No, Street, City / Municipality, Province" required>
           </div>
 
           <div class="form-group">
             <label for="facilityNeed">Optional Facilities Required</label>
             <div class="checklist-grid">
               <label class="checklist-item">
-                <input type="checkbox" name="fac" value="hostel"> Residential Hostel Accommodation
+                <input type="checkbox" name="Facilities" value="hostel"> Residential Hostel Accommodation
               </label>
               <label class="checklist-item">
-                <input type="checkbox" name="fac" value="bus"> GPS School Bus Transport
+                <input type="checkbox" name="Facilities" value="bus"> GPS School Bus Transport
               </label>
               <label class="checklist-item">
-                <input type="checkbox" name="fac" value="cafeteria"> Daily Cafeteria Meal Plan
+                <input type="checkbox" name="Facilities" value="cafeteria"> Daily Cafeteria Meal Plan
               </label>
               <label class="checklist-item">
-                <input type="checkbox" name="fac" value="remedial"> Special Faculty Mentoring / Remedial
+                <input type="checkbox" name="Facilities" value="remedial"> Special Faculty Mentoring / Remedial
               </label>
             </div>
           </div>
 
           <div class="form-group">
             <label for="enquiryMessage">Previous Academic Record / Special Talents</label>
-            <textarea id="enquiryMessage" class="form-textarea" placeholder="List previous school attended, last examination GPA, and any extracurricular achievements in sports, dance, or music..."></textarea>
+            <textarea id="enquiryMessage" name="Notes" class="form-textarea" placeholder="List previous school attended, last examination GPA, and any extracurricular achievements in sports, dance, or music..."></textarea>
           </div>
 
           <button type="submit" class="btn btn-accent btn-lg" style="width: 100%; margin-top: 1rem;">

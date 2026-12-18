@@ -1,0 +1,406 @@
+/**
+ * DELHI PUBLIC SCHOOL, BIRATNAGAR
+ * Master Interactive Scripts
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initStickyNav();
+  initMobileDrawer();
+  initHeroSlider();
+  initGalleryFilter();
+  initLightboxModal();
+  initVideoModal();
+  initFaqSearch();
+  initStatsCounter();
+  initForms();
+  initBackgroundVideo();
+});
+
+/* ==========================================================================
+   1. STICKY NAVIGATION
+   ========================================================================== */
+function initStickyNav() {
+  const nav = document.querySelector('.main-nav-wrapper');
+  if (!nav) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }, { passive: true });
+}
+
+/* ==========================================================================
+   2. MOBILE NAVIGATION DRAWER
+   ========================================================================== */
+function initMobileDrawer() {
+  const toggleBtn = document.querySelector('.mobile-toggle-btn');
+  const closeBtn = document.querySelector('.drawer-close-btn');
+  const drawer = document.querySelector('.mobile-drawer');
+  const overlay = document.querySelector('.mobile-drawer-overlay');
+
+  if (!drawer || !toggleBtn) return;
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    if (overlay) overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    if (overlay) overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  toggleBtn.addEventListener('click', openDrawer);
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+
+  // Close drawer on clicking inner anchor links
+  drawer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeDrawer();
+    });
+  });
+}
+
+/* ==========================================================================
+   3. HERO SLIDER (7 SMART PILLARS)
+   ========================================================================== */
+function initHeroSlider() {
+  const slider = document.querySelector('.hero-slider');
+  if (!slider) return;
+
+  const slides = slider.querySelectorAll('.hero-slide');
+  const dotsContainer = document.querySelector('.hero-dots');
+  const prevBtn = document.querySelector('.hero-arrow.prev');
+  const nextBtn = document.querySelector('.hero-arrow.next');
+
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer = null;
+  const interval = 5500;
+
+  // Create indicator dots dynamically if container exists
+  if (dotsContainer) {
+    dotsContainer.innerHTML = '';
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = `hero-dot ${idx === 0 ? 'active' : ''}`;
+      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+        restartTimer();
+      });
+      dotsContainer.appendChild(dot);
+    });
+  }
+
+  const dots = dotsContainer ? dotsContainer.querySelectorAll('.hero-dot') : [];
+
+  function updateSlides() {
+    slides.forEach((slide, i) => {
+      if (i === current) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.remove('active');
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      if (i === current) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  }
+
+  function nextSlide() {
+    current = (current + 1) % slides.length;
+    updateSlides();
+  }
+
+  function prevSlide() {
+    current = (current - 1 + slides.length) % slides.length;
+    updateSlides();
+  }
+
+  function goToSlide(idx) {
+    current = idx;
+    updateSlides();
+  }
+
+  function startTimer() {
+    timer = setInterval(nextSlide, interval);
+  }
+
+  function restartTimer() {
+    clearInterval(timer);
+    startTimer();
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      restartTimer();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      restartTimer();
+    });
+  }
+
+  slider.addEventListener('mouseenter', () => clearInterval(timer));
+  slider.addEventListener('mouseleave', () => startTimer());
+
+  startTimer();
+}
+
+/* ==========================================================================
+   4. CELEBRATION GALLERY FILTER
+   ========================================================================== */
+function initGalleryFilter() {
+  const filterBtns = document.querySelectorAll('.gallery-filter-nav .filter-btn');
+  const items = document.querySelectorAll('.gallery-grid .gallery-item');
+
+  if (!filterBtns.length || !items.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      items.forEach(item => {
+        const cat = item.getAttribute('data-category');
+        if (filter === 'all' || cat === filter) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+}
+
+/* ==========================================================================
+   5. LIGHTBOX MODAL (FOR GALLERY & TIMELINE)
+   ========================================================================== */
+function initLightboxModal() {
+  const modal = document.getElementById('lightboxModal');
+  if (!modal) return;
+
+  const modalImg = modal.querySelector('.lightbox-img');
+  const modalTitle = modal.querySelector('.modal-title');
+  const closeBtn = modal.querySelector('.modal-close-btn');
+
+  // Trigger items
+  const triggers = document.querySelectorAll('[data-lightbox]');
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const src = trigger.getAttribute('data-img-src') || trigger.querySelector('img')?.src;
+      const title = trigger.getAttribute('data-caption') || trigger.querySelector('img')?.alt || 'DPS Biratnagar Photo';
+
+      if (src && modalImg) {
+        modalImg.src = src;
+        if (modalTitle) modalTitle.textContent = title;
+        modal.showModal();
+      }
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => modal.close());
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
+}
+
+/* ==========================================================================
+   6. ACCESSIBLE VIDEO PLAYER MODAL
+   ========================================================================== */
+function initVideoModal() {
+  const modal = document.getElementById('videoModal');
+  if (!modal) return;
+
+  const iframe = modal.querySelector('iframe');
+  const modalTitle = modal.querySelector('.modal-title');
+  const closeBtn = modal.querySelector('.modal-close-btn');
+
+  const triggers = document.querySelectorAll('[data-video-id]');
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const videoId = trigger.getAttribute('data-video-id');
+      const title = trigger.getAttribute('data-video-title') || 'DPS Biratnagar Video';
+
+      if (videoId && iframe) {
+        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        if (modalTitle) modalTitle.textContent = title;
+        modal.showModal();
+      }
+    });
+  });
+
+  function stopAndClose() {
+    if (iframe) iframe.src = '';
+    modal.close();
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', stopAndClose);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) stopAndClose();
+  });
+  modal.addEventListener('cancel', () => {
+    if (iframe) iframe.src = '';
+  });
+}
+
+/* ==========================================================================
+   7. INTERACTIVE FAQ INSTANT SEARCH
+   ========================================================================== */
+function initFaqSearch() {
+  const input = document.getElementById('faqSearchInput');
+  const items = document.querySelectorAll('.faq-accordion-list .faq-item');
+
+  if (!input || !items.length) return;
+
+  input.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+
+    items.forEach(item => {
+      const q = item.querySelector('.faq-question')?.textContent.toLowerCase() || '';
+      const a = item.querySelector('.faq-answer')?.textContent.toLowerCase() || '';
+
+      if (!query || q.includes(query) || a.includes(query)) {
+        item.style.display = '';
+        if (query) item.setAttribute('open', '');
+      } else {
+        item.style.display = 'none';
+        item.removeAttribute('open');
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   8. ANIMATED STATS COUNTER
+   ========================================================================== */
+function initStatsCounter() {
+  const statNumbers = document.querySelectorAll('.stat-number');
+  if (!statNumbers.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+
+        if (!isNaN(target)) {
+          let count = 0;
+          const duration = 1800;
+          const stepTime = 25;
+          const steps = duration / stepTime;
+          const increment = target / steps;
+
+          const counter = setInterval(() => {
+            count += increment;
+            if (count >= target) {
+              el.textContent = `${prefix}${target}${suffix}`;
+              clearInterval(counter);
+            } else {
+              el.textContent = `${prefix}${Math.floor(count)}${suffix}`;
+            }
+          }, stepTime);
+        }
+        obs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  statNumbers.forEach(num => observer.observe(num));
+}
+
+/* ==========================================================================
+   9. FORM SUBMISSION (ADMISSIONS, CONTACT, FEEDBACK, NEWSLETTER)
+   ========================================================================== */
+// Web app URL from google-form-receiver.gs (setup steps are in that file).
+const FORM_ENDPOINT = '';
+
+function initForms() {
+  document.querySelectorAll('form[data-form]').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+
+      const data = new FormData(form);
+      const body = new URLSearchParams({ form: form.dataset.form });
+      new Set(data.keys()).forEach(key => body.set(key, data.getAll(key).join(', ')));
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+      try {
+        if (!FORM_ENDPOINT) throw new Error('FORM_ENDPOINT is not set in main.js');
+        const response = await fetch(FORM_ENDPOINT, { method: 'POST', body });
+        const result = await response.json();
+        if (!result.ok) throw new Error('Submission was rejected');
+
+        if (form.id === 'feedbackForm') showFeedbackSuccess();
+        else alert(form.dataset.success);
+        form.reset();
+      } catch (err) {
+        console.error('Form submission failed:', err);
+        alert('Sorry, we could not confirm that your form was sent. Please try again, or contact us at +977 9820756608 or tn.dps2026@gmail.com.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   10. BACKGROUND VIDEO AUTOPLAY HANDLER
+   ========================================================================== */
+function initBackgroundVideo() {
+  const bgVideos = document.querySelectorAll('.video-background');
+  if (!bgVideos.length) return;
+
+  bgVideos.forEach(video => {
+    video.muted = true;
+    const attemptPlay = () => {
+      video.play().catch(() => {
+        // Autoplay policy prevented playback, attach user event listeners
+        const unlock = () => {
+          video.play().catch(() => {});
+          ['click', 'touchstart', 'scroll'].forEach(evt => {
+            window.removeEventListener(evt, unlock);
+          });
+        };
+        ['click', 'touchstart', 'scroll'].forEach(evt => {
+          window.addEventListener(evt, unlock, { once: true, passive: true });
+        });
+      });
+    };
+    attemptPlay();
+  });
+}
+
