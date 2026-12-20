@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Website editor | DPS Biratnagar</title>
+  <link rel="icon" href="assets/images/logo-1.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form id="loginForm">
+      <img src="assets/images/dps-crest.webp" alt="" height="72">
+      <h1>Website editor</h1>
+      <label>Email <input type="email" name="email" autocomplete="username" required></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="error" id="loginError" role="alert"></p>
+      <button class="primary">Log in</button>
+      <button type="button" class="plain" id="forgot">Forgot password?</button>
+    </form>
+  </main>
+
+  <div id="home" hidden>
+    <header class="bar">
+      <img src="assets/images/dps-crest.webp" alt="" height="36">
+      <strong>Website editor</strong>
+      <nav aria-label="Sections">
+        <button data-view="pages">Pages</button>
+        <button data-view="shared">Shared parts</button>
+        <button data-view="history">History</button>
+      </nav>
+      <button class="plain" id="logout">Log out</button>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+
+  <div id="editor" hidden>
+    <header class="bar">
+      <button class="plain" id="back">← Pages</button>
+      <strong id="editorTitle"></strong>
+      <span class="spacer"></span>
+      <button id="undoEdit">Undo</button>
+      <button id="listButton">All items</button>
+      <button id="previewButton">Preview</button>
+      <button id="sizeButton" hidden>Phone size</button>
+      <button class="primary" id="publish">Publish</button>
+    </header>
+    <div class="stage">
+      <div class="frame-box" id="frameBox"><iframe id="frame" title="Page being edited" sandbox="allow-scripts"></iframe></div>
+      <aside id="panel" class="panel" aria-label="Edit the selected item"></aside>
+    </div>
+  </div>
+
+  <dialog id="confirmBox" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="confirm-frame"><iframe id="confirmFrame" title="Preview" sandbox="allow-scripts"></iframe></div>
+    <form method="dialog"><button value="">Cancel</button><button class="primary" value="yes" id="confirmYes"></button></form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Please turn on JavaScript to use the website editor.</noscript>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

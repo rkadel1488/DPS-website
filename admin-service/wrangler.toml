@@ -1,0 +1,12 @@
+name = "dps-website-editor"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FIREBASE_PROJECT = "dps-yearly-planner"
+GITHUB_REPO = "rkadel1488/DPS-website"
+GITHUB_BRANCH = "main"
+# Add the school's own address here (separated by a space) if the site moves to it.
+ALLOWED_ORIGINS = "https://rkadel1488.github.io"
+# GITHUB_TOKEN is a secret: npx wrangler secret put GITHUB_TOKEN
