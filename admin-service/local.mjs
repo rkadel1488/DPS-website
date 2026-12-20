@@ -16,7 +16,7 @@ for (const { email, password, name, website } of LOGINS) {
 }
 
 const hub = fakeGithub();
-const env = { FIREBASE_PROJECT: PROJECT, FIRESTORE_URL: STORE, GITHUB_URL: `http://localhost:${PORT}/github`, GITHUB_REPO: 'o/r', GITHUB_BRANCH: 'main', GITHUB_TOKEN: 'fake', ALLOWED_ORIGINS: `http://localhost:${PORT}` };
+const env = { FIREBASE_PROJECT: PROJECT, FIRESTORE_URL: STORE, GITHUB_URL: `http://localhost:${PORT}/github`, GITHUB_REPO: 'o/r', GITHUB_BRANCH: 'main', Github_Token: 'fake', ALLOWED_ORIGINS: `http://localhost:${PORT}` };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
 
 createServer(async (req, res) => {

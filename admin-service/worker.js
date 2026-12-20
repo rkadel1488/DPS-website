@@ -1,6 +1,6 @@
 // Cloudflare Worker behind admin.html: the only thing that can change the website.
 // It checks who is asking, checks every edit, then saves one commit to GitHub.
-// Settings are in wrangler.toml. GITHUB_TOKEN is a Cloudflare secret, never in a file.
+// Settings are in wrangler.toml. Github_Token is a Cloudflare secret, never in a file.
 import { Buffer } from 'node:buffer';
 import {
   PAGES, UPLOAD, EditError, parse, render, applySharedFast, keepShared, contactReplacer, sharedText, tidy,
@@ -36,7 +36,7 @@ async function editor(request, env) {
 async function github(env, query, variables) {
   const res = await fetch(env.GITHUB_URL ?? 'https://api.github.com/graphql', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'school-website-editor', 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${env.Github_Token}`, 'User-Agent': 'school-website-editor', 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
   });
   const body = await res.json().catch(() => ({}));

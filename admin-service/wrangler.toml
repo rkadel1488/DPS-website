@@ -9,4 +9,4 @@ GITHUB_REPO = "rkadel1488/DPS-website"
 GITHUB_BRANCH = "main"
 # Add the school's own address here (separated by a space) if the site moves to it.
 ALLOWED_ORIGINS = "https://rkadel1488.github.io"
-# GITHUB_TOKEN is a secret: npx wrangler secret put GITHUB_TOKEN
+# Github_Token is a secret: npx wrangler secret put Github_Token

@@ -8,7 +8,7 @@ import { fakeGithub } from './fake-github.mjs';
 import { PAGES, parse } from '../assets/js/page-engine.js';
 
 const ORIGIN = 'https://rkadel1488.github.io';
-const env = { FIREBASE_PROJECT: 'p', GITHUB_REPO: 'o/r', GITHUB_BRANCH: 'main', ALLOWED_ORIGINS: ORIGIN, GITHUB_TOKEN: 'fake' };
+const env = { FIREBASE_PROJECT: 'p', GITHUB_REPO: 'o/r', GITHUB_BRANCH: 'main', ALLOWED_ORIGINS: ORIGIN, Github_Token: 'fake' };
 const token = uid => `x.${Buffer.from(JSON.stringify({ user_id: uid })).toString('base64url')}.x`;
 const STAFF = {
   asha: { fields: { name: { stringValue: 'Asha' }, website: { booleanValue: true } } },
