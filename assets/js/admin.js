@@ -4,8 +4,7 @@ import { PAGES, EditError, parse, render, formatText, checkLink, getAttr, shared
 
 // The key below only names the project. Who may publish is decided by the publishing service.
 const LOCAL = location.hostname === 'localhost';
-// Empty until the service in admin-service/ is online; then put its https address here.
-const SERVICE = LOCAL ? location.origin + '/service' : '';
+const SERVICE = LOCAL ? location.origin + '/service' : 'https://dps-website-editor.dps-website.workers.dev';
 const auth = getAuth(initializeApp({
   apiKey: 'AIzaSyDAj0prNYot1HHuTBQWBUIHFgc5WgBBqFg',
   authDomain: 'dps-yearly-planner.firebaseapp.com',
@@ -28,7 +27,6 @@ const toast = (message, ms = 6000) => {
 };
 
 async function api(path, body) {
-  if (!SERVICE) throw new Error('The website editor is not switched on yet.');
   const res = await fetch(SERVICE + path, {
     method: body ? 'POST' : 'GET',
     headers: { Authorization: 'Bearer ' + await auth.currentUser.getIdToken() },
