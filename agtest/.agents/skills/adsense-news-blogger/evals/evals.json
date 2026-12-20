@@ -1,0 +1,23 @@
+{
+  "skill_name": "adsense-news-blogger",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an AdSense-compliant blog post about the recent national budget announcement and tax reforms in Nepal, focusing on how it affects middle-class families and small businesses.",
+      "expected_output": "An 800+ word SEO-optimized article with YAML frontmatter, objective analysis, timeline of reforms, impact breakdown, FAQs, and balanced in-article ad slots adhering to Google Publisher Policies.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write a high-quality monetizable blog post covering the latest national clean energy and cross-border electricity export developments signed this week, including background context and future timeline.",
+      "expected_output": "A comprehensive blog article covering bilateral hydropower agreements, economic implications, stakeholder reactions, forward-looking milestones, and compliant ad placement markers.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Search for today's top trending national news story in Nepal, select an AdSense-safe topic, and write a full SEO-optimized blog article ready to publish on my website.",
+      "expected_output": "A complete, verified news blog article on a non-tragic trending topic with full SEO metadata, verified multi-source facts, structured headings, and zero clickbait or policy violations.",
+      "files": []
+    }
+  ]
+}

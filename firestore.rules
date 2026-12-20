@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone can view the calendar. Only people in the "staff" collection can
+    // change it: one document per person, whose ID is their User UID. Add them
+    // in the Firebase console; nothing can write to "staff" from a web page.
+    match /school_events/{id} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+  }
+}
