@@ -119,6 +119,44 @@ ul, ol {
   margin: 0 auto var(--space-3xl);
 }
 
+.text-center {
+  text-align: center;
+}
+
+/* Photo banner at the top of inner pages */
+.page-banner {
+  padding: 4.5rem 0 3.5rem;
+  color: var(--dps-text-inverse);
+}
+
+.page-banner-title {
+  color: inherit;
+  margin-bottom: 1rem;
+}
+
+.page-banner-desc {
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.125rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.breadcrumb i {
+  font-size: 0.625rem;
+}
+
 .section-header.text-left {
   text-align: left;
   margin-left: 0;
@@ -288,11 +326,17 @@ ul, ol {
 }
 
 .main-nav-content {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* equal halves keep the crest centred */
   align-items: center;
-  justify-content: space-between;
+  column-gap: 1.5rem;
   height: 80px;
 }
+
+/* Four items at each outer edge, crest in the middle */
+.nav-menu-left { grid-column: 1; }
+.main-nav-content .brand-logo-wrap { grid-column: 2; grid-row: 1; }
+.nav-half-right { grid-column: 3; grid-row: 1; display: flex; align-items: center; justify-content: flex-end; gap: 2rem; }
 
 /* Brand Logo */
 .brand-logo-wrap {
@@ -303,10 +347,8 @@ ul, ol {
 }
 
 .brand-logo-img {
-  height: 58px;
+  height: 68px;
   width: auto;
-  border-radius: var(--radius-sm);
-  object-fit: contain;
 }
 
 .brand-text-block {
@@ -336,7 +378,7 @@ ul, ol {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 2rem;
 }
 
 .nav-item {
@@ -423,6 +465,59 @@ ul, ol {
   align-items: center;
   gap: 0.75rem;
 }
+
+/* Flat split menu, shared by every page */
+.main-nav-wrapper,
+.main-nav-wrapper.scrolled {
+  background: #f0eee9;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.nav-link {
+  padding: 0.5rem 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: none;
+  border-bottom-color: currentColor;
+}
+
+.nav-link i.fa-chevron-down { display: none; }
+.nav-item:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+
+/* On wide screens the admission link reads like the other menu items */
+@media (min-width: 1081px) {
+  .header-actions .btn,
+  .header-actions .btn:hover {
+    padding: 0.5rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+    color: var(--dps-text-main);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .header-actions .btn:hover {
+    color: var(--dps-green-primary);
+    border-bottom-color: currentColor;
+  }
+  .header-actions .btn::after { content: none; }
+}
+
+.mobile-drawer + .hero-video-section { padding-bottom: 6rem; } /* clear of the stats card */
 
 /* Buttons */
 .btn {
@@ -774,12 +869,32 @@ ul, ol {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
+@media (max-width: 1280px) {
+  .nav-menu,
+  .nav-half-right { gap: 1.25rem; }
+  .nav-link,
+  .header-actions .btn { font-size: 0.75rem; letter-spacing: 0.07em; }
+}
+
 @media (max-width: 1080px) {
   .nav-menu {
     display: none;
   }
   .mobile-toggle-btn {
     display: block;
+    grid-column: 3;
+    justify-self: end;
+  }
+  /* Button left, crest centre, menu icon right */
+  .nav-half-right,
+  .header-actions {
+    display: contents;
+  }
+  .header-actions .btn {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    white-space: nowrap;
   }
   .footer-top-grid {
     grid-template-columns: 1fr 1fr;
@@ -805,11 +920,26 @@ ul, ol {
   }
   .main-nav-content {
     height: 70px;
+    column-gap: 0.5rem;
+  }
+  .header-actions .btn {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.75rem;
   }
   .brand-logo-img {
-    height: 46px;
+    height: 58px;
   }
   .brand-title {
     font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-nav-wrapper .container-wide {
+    padding-inline: 0.75rem;
+  }
+  .header-actions .btn {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.6875rem;
   }
 }

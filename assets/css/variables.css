@@ -10,12 +10,15 @@
   --dps-green-accent: #008161;
   --dps-green-light: #e6f4f1;
   --dps-green-subtle: #f0f8f6;
+  --dps-green-deep: #00261d;
+  --dps-primary: var(--dps-green-primary);
 
   /* Accent & Warmth */
   --dps-gold: #e5a93b;
   --dps-gold-hover: #c98e27;
   --dps-gold-light: #fef3c7;
   --dps-gold-subtle: #fffbeb;
+  --dps-gold-text: #8a5f10; /* gold that stays readable on light backgrounds */
   
   /* Neutrals & Surfaces */
   --dps-bg: #fcfaf8;
@@ -32,6 +35,13 @@
   --dps-text-light: #80968e;
   --dps-text-inverse: #ffffff;
   --dps-text-inverse-muted: #d1dfdb;
+
+  /* Short names used by inline styles on the inner pages */
+  --text-main: var(--dps-text-main);
+  --text-muted: var(--dps-text-muted);
+  --bg-surface: var(--dps-surface);
+  --bg-alt: var(--dps-surface-alt);
+  --border-color: var(--dps-border);
 
   /* Typography Fonts */
   --font-serif: 'Lora', 'Playfair Display', Georgia, serif;

@@ -1,32 +1,13 @@
 /* Polished & elegant redesign. Loaded after components.css. */
 
-/* ---------- Floating glass navigation ---------- */
 .header-top-info { display: none; } /* repeated in the notice bar and footer */
 
-.main-nav-wrapper {
-  top: 0.75rem;
-  width: min(100% - 2rem, 1320px);
-  margin: 0.75rem auto -92px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--radius-full);
-  box-shadow: 0 10px 40px rgba(0, 38, 29, 0.16);
-  transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1), background 300ms;
-}
-.main-nav-wrapper.scrolled { width: min(100% - 2rem, 1240px); background: rgba(255, 255, 255, 0.92); }
-.main-nav-content { transition: height 400ms cubic-bezier(0.16, 1, 0.3, 1); }
-.main-nav-wrapper.scrolled .main-nav-content { height: 64px; }
-.brand-logo-img { height: 48px; mix-blend-mode: multiply; }
-.nav-link, .main-nav-wrapper .btn { border-radius: var(--radius-full); white-space: nowrap; }
-.brand-title, .brand-subtitle { white-space: nowrap; }
-.dropdown-menu { border-radius: var(--radius-lg); }
-.nav-item:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: none; }
 section[id] { scroll-margin-top: 5rem; }
 
 /* ---------- Full-screen video opening ---------- */
 .main-nav-wrapper { position: fixed; left: 0; right: 0; }
 @media (scripting: enabled) {
-  .main-nav-wrapper { transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1), visibility 600ms; }
+  .main-nav-wrapper { transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), visibility 600ms; }
   /* main.js adds .scrolled; keyboard focus also brings the menu in */
   .main-nav-wrapper:not(.scrolled):not(:focus-within) { transform: translateY(-160%); }
 }
@@ -171,10 +152,6 @@ section[id] { scroll-margin-top: 5rem; }
 .reveal.seen { opacity: 1; transform: none; transition: opacity 900ms ease var(--d, 0ms), transform 1000ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms); }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 1280px) {
-  .main-nav-wrapper .brand-text-block { display: none; } /* the logo already carries the name */
-  .nav-link { padding-inline: 0.65rem; font-size: 0.875rem; }
-}
 @media (max-width: 1080px) {
   .pillar-card:nth-child(3) { border-left: 0; }
   .pillar-card:nth-child(n + 3) { border-top: 1px solid var(--dps-border); }
@@ -191,7 +168,6 @@ section[id] { scroll-margin-top: 5rem; }
 @media (max-width: 768px) {
   .section { padding: 4.5rem 0; }
   .section-header { margin-bottom: 2rem; }
-  .main-nav-wrapper { width: calc(100% - 1.25rem); margin-bottom: -84px; }
   .hero-section { height: 88svh; min-height: 560px; }
   .hero-overlay { background: linear-gradient(0deg, rgba(0, 30, 23, 0.94) 0%, rgba(0, 30, 23, 0.62) 50%, rgba(0, 30, 23, 0.12) 100%); }
   .hero-content-wrap { align-items: flex-end; }

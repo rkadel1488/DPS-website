@@ -46,15 +46,7 @@
   <header class="main-nav-wrapper">
     <div class="container-wide">
       <div class="main-nav-content">
-        <a href="index.html" class="brand-logo-wrap">
-          <img src="assets/images/logo-1.jpg" alt="DPS Logo" class="brand-logo-img" onerror="this.src='https://dpsbiratnagar.edu.np/wp-content/uploads/2024/04/logo-1.jpg'">
-          <div class="brand-text-block">
-            <span class="brand-title">Delhi Public School</span>
-            <span class="brand-subtitle">Biratnagar, Nepal</span>
-          </div>
-        </a>
-
-        <nav class="nav-menu" aria-label="Main Navigation">
+        <nav class="nav-menu nav-menu-left" aria-label="Main Navigation">
           <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
           <div class="nav-item">
             <a href="school-overview.html" class="nav-link active">About Us <i class="fa-solid fa-chevron-down"></i></a>
@@ -80,13 +72,29 @@
             </div>
           </div>
           <div class="nav-item"><a href="facilities.html" class="nav-link">Facilities</a></div>
+        </nav>
+
+        <a href="index.html" class="brand-logo-wrap">
+          <img src="assets/images/dps-crest.webp" alt="Delhi Public School Biratnagar, home" class="brand-logo-img" width="1489" height="2000">
+        </a>
+
+        <div class="nav-half-right">
+        <nav class="nav-menu nav-menu-right" aria-label="More navigation">
           <div class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></div>
+          <div class="nav-item">
+            <a href="index.html#success-story" class="nav-link">Alumni <i class="fa-solid fa-chevron-down"></i></a>
+            <div class="dropdown-menu">
+              <a href="index.html#success-story" class="dropdown-item"><i class="fa-solid fa-star"></i> A Glance at our Alumni</a>
+              <a href="contact.html" class="dropdown-item"><i class="fa-solid fa-user-plus"></i> Alumni Membership Form</a>
+            </div>
+          </div>
           <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
         </nav>
 
         <div class="header-actions">
           <a href="admissions.html" class="btn btn-accent btn-sm">Admission Open</a>
           <button class="mobile-toggle-btn" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
         </div>
       </div>
     </div>
@@ -97,7 +105,7 @@
   <aside class="mobile-drawer">
     <div class="drawer-header">
       <div class="brand-logo-wrap">
-        <img src="assets/images/logo-1.jpg" alt="DPS Logo" style="height: 38px;">
+        <img src="assets/images/dps-crest.webp" alt="DPS Logo" style="height: 38px;">
         <span class="brand-title">DPS Biratnagar</span>
       </div>
       <button class="drawer-close-btn" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
@@ -105,7 +113,7 @@
     <ul class="drawer-nav-list">
       <li class="drawer-nav-item"><a href="index.html">Home</a></li>
       <li class="drawer-nav-item">
-        <a href="school-overview.html" style="color: var(--dps-gold); font-weight: 700;">About Us</a>
+        <a href="school-overview.html" style="color: var(--dps-gold-text); font-weight: 700;">About Us</a>
         <div class="drawer-submenu">
           <a href="school-overview.html">&bull; School Overview</a>
           <a href="mission-and-vision.html">&bull; Mission &amp; Vision</a>
@@ -130,6 +138,7 @@
       <li class="drawer-nav-item"><a href="facilities.html">Facilities</a></li>
       <li class="drawer-nav-item"><a href="gallery.html">Gallery</a></li>
       <li class="drawer-nav-item"><a href="admissions.html">Admissions</a></li>
+      <li class="drawer-nav-item"><a href="index.html#success-story">Alumni</a></li>
       <li class="drawer-nav-item"><a href="contact.html">Contact Us</a></li>
     </ul>
     <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
@@ -142,7 +151,7 @@
   <section class="page-banner" style="background: linear-gradient(135deg, rgba(0, 76, 63, 0.95), rgba(15, 32, 67, 0.92)), url('assets/images/SPORTS-1.jpg') center/cover no-repeat;">
     <div class="container">
       <div class="banner-content">
-        <div class="badge" style="background: rgba(245, 166, 35, 0.2); color: var(--dps-gold); border: 1px solid var(--dps-gold); margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 600;">
+        <div class="badge" style="background: rgba(245, 166, 35, 0.2); color: var(--dps-gold-light); border: 1px solid var(--dps-gold); margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 600;">
           <i class="fa-solid fa-trophy"></i> Beyond the Classroom
         </div>
         <h1 class="page-banner-title">Extra Curricular Activities (ECA)</h1>
@@ -280,14 +289,14 @@
         <div style="background: linear-gradient(135deg, var(--dps-primary), #00362c); color: #fff; padding: 2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 1.5rem;">
           <div style="font-size: 2.5rem; color: var(--dps-gold);"><i class="fa-solid fa-shapes"></i></div>
           <div>
-            <h4 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 0.35rem;">Junior Activity Center</h4>
+            <h4 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 0.35rem; color: #fff;">Junior Activity Center</h4>
             <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem; margin: 0;">Building blocks, sensory play zones, soft slides, and safe indoor recreation for early learners.</p>
           </div>
         </div>
         <div style="background: linear-gradient(135deg, #111e38, #1a2f55); color: #fff; padding: 2rem; border-radius: var(--radius-md); display: flex; align-items: center; gap: 1.5rem;">
           <div style="font-size: 2.5rem; color: #60a5fa;"><i class="fa-solid fa-volleyball"></i></div>
           <div>
-            <h4 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 0.35rem;">Senior Multi-Sport Arena</h4>
+            <h4 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 0.35rem; color: #fff;">Senior Multi-Sport Arena</h4>
             <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem; margin: 0;">Basketball court, Volleyball courts, Roller Skating track, Martial Arts dojo, Badminton, Chess &amp; TT.</p>
           </div>
         </div>
@@ -319,7 +328,7 @@
             <tbody>
               <tr style="border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2024</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #16a34a;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #15803d;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
                 <td style="padding: 1rem 1.5rem;">U-14 Futsal Tournament (BCFC Cup)</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color);">
@@ -329,17 +338,17 @@
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2024</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #16a34a;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #15803d;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
                 <td style="padding: 1rem 1.5rem;">Silver Zone Olympiad (Silver Foundation)</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color);">
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2024</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-gold);"><i class="fa-solid fa-certificate" style="color: var(--dps-gold); margin-right: 0.5rem;"></i> BEST DELEGATION</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-gold-text);"><i class="fa-solid fa-certificate" style="color: var(--dps-gold); margin-right: 0.5rem;"></i> BEST DELEGATION</td>
                 <td style="padding: 1rem 1.5rem;">LAI MUN Society Conference</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2023</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #0284c7;"><i class="fa-solid fa-medal" style="color: #94a3b8; margin-right: 0.5rem;"></i> 1ST RUNNER UP</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #0369a1;"><i class="fa-solid fa-medal" style="color: #94a3b8; margin-right: 0.5rem;"></i> 1ST RUNNER UP</td>
                 <td style="padding: 1rem 1.5rem;">7th Indo-Nepal Roller Skates Championship</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color);">
@@ -349,7 +358,7 @@
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2012</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #0284c7;"><i class="fa-solid fa-medal" style="color: #94a3b8; margin-right: 0.5rem;"></i> 1ST RUNNER UP</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #0369a1;"><i class="fa-solid fa-medal" style="color: #94a3b8; margin-right: 0.5rem;"></i> 1ST RUNNER UP</td>
                 <td style="padding: 1rem 1.5rem;">National Inter DPS Table Tennis (DPS, Guwahati)</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color);">
@@ -359,17 +368,17 @@
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2011</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #16a34a;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #15803d;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
                 <td style="padding: 1rem 1.5rem;">1st Lions Inter School Sports (Girls Basketball)</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-color);">
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2011</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #16a34a;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #15803d;"><i class="fa-solid fa-trophy" style="color: #eab308; margin-right: 0.5rem;"></i> WINNER</td>
                 <td style="padding: 1rem 1.5rem;">1st Lions Inter School Table Tennis</td>
               </tr>
               <tr>
                 <td style="padding: 1rem 1.5rem; font-weight: 700; color: var(--dps-primary);"><span style="background: rgba(0,76,63,0.1); padding: 0.25rem 0.6rem; border-radius: 4px;">2011</span></td>
-                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #0284c7;"><i class="fa-solid fa-medal" style="color: #94a3b8; margin-right: 0.5rem;"></i> RUNNER UP</td>
+                <td style="padding: 1rem 1.5rem; font-weight: 700; color: #0369a1;"><i class="fa-solid fa-medal" style="color: #94a3b8; margin-right: 0.5rem;"></i> RUNNER UP</td>
                 <td style="padding: 1rem 1.5rem;">1st Lions Inter School Basketball (Boys)</td>
               </tr>
             </tbody>
@@ -444,7 +453,7 @@
       <div class="footer-top-grid">
         <div class="footer-brand">
           <div class="brand-logo-wrap">
-            <img src="assets/images/logo-1.jpg" alt="DPS Logo" style="height: 48px; border-radius: var(--radius-sm);" onerror="this.src='https://dpsbiratnagar.edu.np/wp-content/uploads/2024/04/logo-1.jpg'">
+            <img src="assets/images/dps-crest.webp" alt="DPS Logo" style="height: 48px;">
             <div>
               <span class="brand-title" style="color: #fff; font-size: 1.1rem;">Delhi Public School</span>
               <span class="brand-subtitle" style="color: var(--dps-gold);">Biratnagar</span>
