@@ -348,7 +348,7 @@ function initStatsCounter() {
    9. FORM SUBMISSION (ADMISSIONS, CONTACT, FEEDBACK, NEWSLETTER)
    ========================================================================== */
 // Web app URL from google-form-receiver.gs (setup steps are in that file).
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz48w-2MhjC3pNw3Lq0s24-UnkYkeatPFIlbDhnz_X3nEXRZcqYuc8djgoowacMm8it/exec';
 
 function initForms() {
   document.querySelectorAll('form[data-form]').forEach(form => {
