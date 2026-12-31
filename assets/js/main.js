@@ -3,6 +3,11 @@
  * Master Interactive Scripts
  */
 
+// Smooth scrolling to a section can be cut off while the page loads, so finish the jump afterwards.
+window.addEventListener('load', () => {
+  if (window.scrollY < 50) document.querySelector(':target')?.scrollIntoView({ behavior: 'instant' });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   initStickyNav();
   initMobileDrawer();
