@@ -517,6 +517,25 @@ ul, ol {
   .header-actions .btn::after { content: none; }
 }
 
+/* Feedback button: blinks about once a second, and stops while pointed at or focused */
+.nav-feedback {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: #ffd400;
+  color: #000;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  animation: feedback-blink 1.2s ease-in-out infinite;
+}
+.nav-feedback:hover,
+.nav-feedback:focus-visible { animation: none; background: #ffe14d; color: #000; }
+@keyframes feedback-blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .nav-feedback { animation: none; } }
+#feedbackForm { scroll-margin-top: 7rem; } /* clear of the sticky menu */
+
 .mobile-drawer + .hero-video-section { padding-bottom: 6rem; } /* clear of the stats card */
 
 /* Buttons */
@@ -890,6 +909,15 @@ ul, ol {
   .header-actions {
     display: contents;
   }
+  .nav-feedback {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin-right: 2.6rem; /* room for the menu icon */
+    padding: 0.45rem 0.65rem;
+    font-size: 0.75rem;
+  }
+  .mobile-toggle-btn { grid-row: 1; }
   .header-actions .btn {
     grid-column: 1;
     grid-row: 1;
