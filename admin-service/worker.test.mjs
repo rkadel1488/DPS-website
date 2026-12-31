@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import worker from './worker.js';
 import { fakeGithub } from './fake-github.mjs';
-import { PAGES, parse } from '../assets/js/page-engine.js';
+import { PAGES, parse, getBackground } from '../assets/js/page-engine.js';
 
 const ORIGIN = 'https://rkadel1488.github.io';
 const env = { FIREBASE_PROJECT: 'p', GITHUB_REPO: 'o/r', GITHUB_BRANCH: 'main', ALLOWED_ORIGINS: ORIGIN, Github_Token: 'fake' };
@@ -87,6 +87,20 @@ test('pictures are checked by content, not by name', async () => {
   assert.equal((await send(png, 'png', false)).status, 400);
   assert.equal((await send(png, 'png')).status, 200);
   assert.match(hub.get('facilities.html').toString(), /alt="Lab &quot;new&quot;"/);
+});
+
+test('a banner background picture can be replaced', async () => {
+  const { html, commit } = await call('/page?page=eca.html');
+  const { nodes, src } = parse(html);
+  const banner = nodes.find(n => !n.text && getBackground(src.slice(n.start, n.openEnd))).i;
+  const bytes = Buffer.concat([Buffer.from('RIFF0000WEBP'), Buffer.alloc(20)]);
+  const path = `assets/images/uploads/${createHash('sha256').update(bytes).digest('hex').slice(0, 32)}.webp`;
+  const send = (background, images) => call('/publish', { page: 'eca.html', commit, edits: { attrs: { [banner]: { background } } }, images });
+  assert.equal((await send("x') url(https://evil.com/a.png", {})).status, 400);
+  assert.equal((await send(path, {})).status, 400);
+  assert.equal((await send(path, { [path]: bytes.toString('base64') })).status, 200);
+  assert.equal(hub.get('eca.html').toString(), html.replace('assets/images/SPORTS-1.webp', path));
+  assert.ok(hub.get(path).equals(bytes));
 });
 
 test('a shared change reaches all pages once, survives a page undo, and can be undone', async () => {

@@ -86,7 +86,7 @@ const pageName = page => Object.hasOwn(PAGES, page ?? '') ? page : stop(400, 'Un
 const commitId = id => /^[a-f0-9]{40}$/.test(id ?? '') ? id : stop(400, 'Unknown version.');
 
 async function readImages(images = {}, html) {
-  const entries = Object.entries(images).filter(([path]) => html.includes(`"${path}"`));
+  const entries = Object.entries(images).filter(([path]) => html.includes(path));
   if (entries.length > 12) stop(400, 'Please publish at most 12 new pictures at a time.');
   return Promise.all(entries.map(async ([path, data]) => {
     if (!UPLOAD.test(path) || typeof data !== 'string') stop(400, 'That picture cannot be used.');
@@ -109,7 +109,7 @@ async function publishPage(env, by, { page, commit, edits, images }) {
   if (html === now) stop(400, 'Nothing has changed.');
   // A new picture must arrive with this publish, or already be in the page.
   const pictures = await readImages(images, html);
-  for (const [path] of html.matchAll(/assets\/images\/uploads\/[^"]+/g)) {
+  for (const [path] of html.matchAll(/assets\/images\/uploads\/[^"')]+/g)) {
     if (!now.includes(path) && !pictures.some(([p]) => p === path)) stop(400, 'A new picture is missing. Please choose it again.');
   }
   return save(env, head, `${PAGES[page]} page changed`, { kind: 'page', by, page }, [[page, base64(html)], ...pictures]);

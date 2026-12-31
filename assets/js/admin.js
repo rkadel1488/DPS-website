@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import { getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-import { PAGES, EditError, parse, render, formatText, checkLink, getAttr, sharedItems, applySharedFast, contactReplacer, stillFits, tidy } from './page-engine.js';
+import { PAGES, EditError, parse, render, formatText, checkLink, getAttr, getBackground, sharedItems, applySharedFast, contactReplacer, stillFits, tidy } from './page-engine.js';
 
 // The key below only names the project. Who may publish is decided by the publishing service.
 const LOCAL = location.hostname === 'localhost';
@@ -72,7 +72,12 @@ const editScript = () => {
       const inside = hit.querySelectorAll('span[data-e], img[data-e]');
       if (inside.length === 1) hit = inside[0];
     }
-    if (hit) parent.postMessage({ key: hit.dataset.e }, '*');
+    // Pictures often sit under shading or text, so look through whatever is on top of them.
+    const pictures = document.elementsFromPoint(e.clientX, e.clientY).filter(el => el.matches('img[data-e], [data-e][style*="url("]')
+      && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+    const link = hit?.closest('a');
+    if (pictures.length && !hit?.matches('span, img') && (!link || link.contains(pictures[0]))) hit = pictures[0];
+    if (hit) parent.postMessage({ key: hit.dataset.e, pictures: pictures.map(el => el.dataset.e) }, '*');
   }, true);
   addEventListener('message', e => {
     if (e.source !== parent) return;
@@ -317,7 +322,8 @@ const remember = () => {
 const put = (group, key, value) => { if (value === undefined) delete ed.edits[group][key]; else ed.edits[group][key] = value; };
 
 addEventListener('message', e => {
-  if (ed && !ed.preview && e.source === frame.contentWindow && /^(c\d+\/)?\d+$/.test(e.data?.key) && at(e.data.key).node) select(e.data.key);
+  const known = key => /^(c\d+\/)?\d+$/.test(key) && at(key).node;
+  if (ed && !ed.preview && e.source === frame.contentWindow && known(e.data?.key)) select(e.data.key, false, e.data.pictures.filter(known));
 });
 
 // Repeated items, such as cards, photos or list rows: neighbours built the same way.
@@ -351,7 +357,7 @@ function copyItem(from, node, to) {
 }
 const nextCopy = () => 'c' + (ed.copies = Math.max(ed.copies ?? 0, ...[...JSON.stringify(ed.edits).matchAll(/"c(\d+)[:/]/g)].map(m => +m[1])) + 1);
 
-function select(key, scroll) {
+function select(key, scroll, pictures = []) {
   ed.selected = key;
   ed.group = null;
   panel.scrollTop = 0;
@@ -392,17 +398,19 @@ function select(key, scroll) {
     });
     kids.push(h('label', {}, 'Text', box), problem, h('div', { className: 'tools' }, wrap('Bold', '**'), wrap('Italic', '__')));
   }
-  if (node.tag === 'img') {
-    const now = { src: decode(getAttr(markup(node), 'src') ?? ''), alt: decode(getAttr(markup(node), 'alt') ?? ''), ...ed.edits.attrs[key] };
+  const behind = !node.text && getBackground(markup(node));
+  if (node.tag === 'img' || behind) {
+    const name = behind ? 'background' : 'src';
+    const now = { [name]: behind || decode(getAttr(markup(node), 'src') ?? ''), alt: decode(getAttr(markup(node), 'alt') ?? ''), ...ed.edits.attrs[key] };
     const set = change => { remember(); put('attrs', key, { ...ed.edits.attrs[key], ...change }); changed(key); };
     const file = h('input', { type: 'file', accept: 'image/*' });
     file.onchange = async () => {
       if (!file.files[0]) return;
-      try { const src = await addPicture(file.files[0]); set({ src }); select(key); } catch (err) { toast(err.message); }
+      try { const src = await addPicture(file.files[0]); set({ [name]: src }); select(key); } catch (err) { toast(err.message); }
     };
-    kids.push(h('img', { src: ed.images[now.src] ? dataUrl(now.src) : now.src, alt: '' }),
-      h('label', {}, 'Choose a new picture', file),
-      h('label', {}, 'Describe the picture (for people who cannot see it)', h('input', { value: now.alt, maxLength: 300, oninput: e => set({ alt: e.target.value }) })));
+    kids.push(h('img', { src: ed.images[now[name]] ? dataUrl(now[name]) : now[name], alt: '' }),
+      h('label', {}, 'Choose a new picture', file));
+    if (!behind) kids.push(h('label', {}, 'Describe the picture (for people who cannot see it)', h('input', { value: now.alt, maxLength: 300, oninput: e => set({ alt: e.target.value }) })));
   }
   let link = key;
   while (at(link).node.tag !== 'a' && at(link).node.parent.parent) link = around(link);
@@ -426,6 +434,9 @@ function select(key, scroll) {
     other.oninput = () => set(other.value.trim());
     kids.push(h('label', {}, 'Where this link goes', pick, other), problem);
   }
+
+  const under = pictures.find(p => p !== key && !at(p).node.shared);
+  if (under) kids.push(action('Change the picture behind this', () => select(under)));
 
   const groups = [];
   for (let k = key; at(k).node.parent.parent; k = around(k)) if (repeats(at(k).node)) groups.push(k);
@@ -458,23 +469,29 @@ function select(key, scroll) {
   send({ scroll });
 }
 
-// Makes the picture smaller and removes hidden details such as where a photo was taken.
+// Saves every picture as WebP and removes hidden details such as where a photo was taken.
+// Quality 1 keeps every pixel exactly (Chrome and Edge): right for PNG logos and drawings.
+// Photos start at a quality where no difference is visible, and drop only if the file is too big.
 async function addPicture(file) {
   const bitmap = await createImageBitmap(file).catch(() => { throw new Error('This picture cannot be opened. Please use a JPEG, PNG or WebP picture.'); });
-  for (const [size, quality] of [[1600, .82], [1280, .75], [1000, .65]]) {
+  const steps = [[2560, .92], [2560, .86], [1920, .9], [1920, .82], [1600, .8]];
+  if (file.type === 'image/png') steps.unshift([2560, 1]);
+  for (const [size, quality] of steps) {
     const scale = Math.min(1, size / Math.max(bitmap.width, bitmap.height));
     const canvas = h('canvas', { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
-    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const make = type => new Promise(resolve => canvas.toBlob(resolve, type, quality));
-    let blob = await make('image/webp');
-    if (blob?.type !== 'image/webp') blob = await make(file.type === 'image/png' ? 'image/png' : 'image/jpeg');
+    const pen = canvas.getContext('2d');
+    pen.imageSmoothingQuality = 'high';
+    pen.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', quality));
+    if (blob && blob.type !== 'image/webp') throw new Error('This browser cannot save pictures as WebP. Please use Chrome, Edge or Firefox to add pictures.');
     if (!blob || blob.size > 1_000_000) continue;
     const bytes = new Uint8Array(await blob.arrayBuffer());
     const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
-    const src = `assets/images/uploads/${hash}.${{ 'image/webp': 'webp', 'image/png': 'png', 'image/jpeg': 'jpg' }[blob.type]}`;
+    const src = `assets/images/uploads/${hash}.webp`;
     let binary = '';
     for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
     ed.images[src] = btoa(binary);
+    toast(`Picture ready: WebP, ${canvas.width} × ${canvas.height}, ${Math.round(blob.size / 1000)} KB.`);
     return src;
   }
   throw new Error('This picture is too big. Please try a smaller one.');
@@ -482,9 +499,12 @@ async function addPicture(file) {
 
 $('listButton').onclick = () => {
   const doc = new DOMParser().parseFromString(marked(), 'text/html');
-  const items = [...doc.querySelectorAll('span[data-e], img[data-e]')].filter(el => /^(c\d+\/)?\d+$/.test(el.dataset.e) && !at(el.dataset.e).node.shared && (el.tagName === 'IMG' || at(el.dataset.e).node.text));
-  panel.replaceChildren(h('h2', { textContent: 'Everything on this page' }), h('div', { className: 'items' }, ...items.map(el =>
-    h('button', { type: 'button', textContent: el.tagName === 'IMG' ? `Picture: ${el.alt || 'no description'}` : tidy(el.textContent), onclick: () => select(el.dataset.e, true) }))));
+  const items = [...doc.querySelectorAll('span[data-e], img[data-e], [data-e][style*="url("]')].filter(el => /^(c\d+\/)?\d+$/.test(el.dataset.e) && !at(el.dataset.e).node.shared && (at(el.dataset.e).node.text || !el.matches('span:not([style*="url("])')));
+  const isText = el => !!at(el.dataset.e).node.text;
+  const name = el => isText(el) ? tidy(el.textContent) : el.tagName === 'IMG' ? `Picture: ${el.alt || 'no description'}` : 'Picture: page background';
+  const list = els => h('div', { className: 'items' }, ...els.map(el => h('button', { type: 'button', textContent: name(el), onclick: () => select(el.dataset.e, true) })));
+  panel.replaceChildren(h('h2', { textContent: 'Pictures on this page' }), list(items.filter(el => !isText(el))), h('hr'),
+    h('h2', { textContent: 'Text on this page' }), list(items.filter(isText)));
 };
 $('undoEdit').onclick = () => {
   const now = JSON.stringify(ed.edits);

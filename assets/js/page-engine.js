@@ -105,13 +105,16 @@ export function getAttr(tag, name) {
   const m = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i').exec(tag);
   return m ? m[1] ?? m[2] : null;
 }
+// The picture behind a section, set in its style attribute.
+const BACKGROUND = /url\((['"]?)(assets\/images\/[^'")]+)\1\)/;
+export const getBackground = tag => BACKGROUND.exec(getAttr(tag, 'style') ?? '')?.[2] ?? null;
 function setAttr(tag, name, value) {
   const attr = ` ${name}="${escape(value)}"`;
   const pattern = new RegExp(`\\s${name}\\s*=\\s*(?:"[^"]*"|'[^']*')`, 'i');
   return pattern.test(tag) ? tag.replace(pattern, () => attr) : tag.replace(/\s*\/?>$/, () => attr + '>');
 }
 
-// edits = { texts: {key: text}, attrs: {key: {href|src|alt}}, orders: {key: [child, ...]} }
+// edits = { texts: {key: text}, attrs: {key: {href|src|alt|background}}, orders: {key: [child, ...]} }
 // A key is the node's number in the page, or "c1/12" for node 12 inside copy c1.
 // A child is "12", or "c1:12" for a new copy (c1) of node 12.
 // options.raw is for applyShared only: its texts are already escaped.
@@ -144,6 +147,10 @@ export function render(page, edits, options = {}) {
       for (const [name, value] of Object.entries(attrs[key])) {
         if (node.tag === 'a' && name === 'href') tag = setAttr(tag, name, checkLink(value));
         else if (node.tag === 'img' && name === 'src') tag = setAttr(tag, name, options.image?.(value) ?? checkImage(value));
+        else if (name === 'background' && getBackground(tag)) {
+          const url = `url('${options.image?.(value) ?? checkImage(value)}')`;
+          tag = tag.replace(BACKGROUND, () => url);
+        }
         else if (node.tag === 'img' && name === 'alt' && typeof value === 'string' && value.length <= 300) tag = setAttr(tag, name, value);
         else fail('That change is not allowed.');
       }
