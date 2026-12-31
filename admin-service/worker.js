@@ -71,14 +71,23 @@ async function read(env, files) {
 // The message body is what History shows, and what Undo uses.
 async function save(env, head, title, info, files) {
   if (!files.length) stop(400, 'Nothing has changed.');
-  const data = await github(env, 'mutation($input:CreateCommitOnBranchInput!){createCommitOnBranch(input:$input){commit{oid}}}', {
+  const body = JSON.stringify(info);
+  const send = () => github(env, 'mutation($input:CreateCommitOnBranchInput!){createCommitOnBranch(input:$input){commit{oid}}}', {
     input: {
       branch: { repositoryNameWithOwner: env.GITHUB_REPO, branchName: env.GITHUB_BRANCH },
       expectedHeadOid: head,
-      message: { headline: PREFIX + title, body: JSON.stringify(info) },
+      message: { headline: PREFIX + title, body },
       fileChanges: { additions: files.map(([path, contents]) => ({ path, contents })) },
     },
   });
+  let data;
+  try { data = await send(); } catch (err) {
+    if (err.status !== 502) throw err;
+    // GitHub sometimes fails for a moment, and may have saved the commit anyway. Look before trying once more.
+    const [last, before] = await commits(env, 2);
+    if (before?.oid === head && last.messageBody === body) return { commit: last.oid };
+    data = await send();
+  }
   return { commit: data.createCommitOnBranch.commit.oid };
 }
 const base64 = text => Buffer.from(text).toString('base64');
@@ -139,12 +148,16 @@ async function publishShared(env, by, change, title) {
   return { ...result, pages: files.length };
 }
 
-async function history(env) {
+async function commits(env, count) {
   const [owner, name] = env.GITHUB_REPO.split('/');
   const data = await github(env,
-    'query($owner:String!,$name:String!,$ref:String!){repository(owner:$owner,name:$name){ref(qualifiedName:$ref){target{...on Commit{history(first:100){nodes{oid committedDate messageHeadline messageBody}}}}}}}',
+    `query($owner:String!,$name:String!,$ref:String!){repository(owner:$owner,name:$name){ref(qualifiedName:$ref){target{...on Commit{history(first:${count}){nodes{oid committedDate messageHeadline messageBody}}}}}}}`,
     { owner, name, ref: `refs/heads/${env.GITHUB_BRANCH}` });
-  return data.repository.ref.target.history.nodes.filter(c => c.messageHeadline.startsWith(PREFIX)).flatMap(c => {
+  return data.repository.ref.target.history.nodes;
+}
+
+async function history(env) {
+  return (await commits(env, 100)).filter(c => c.messageHeadline.startsWith(PREFIX)).flatMap(c => {
     try { return [{ commit: c.oid, date: c.committedDate, title: c.messageHeadline.slice(PREFIX.length), ...JSON.parse(c.messageBody) }]; } catch { return []; }
   });
 }

@@ -25,6 +25,12 @@ const toast = (message, ms = 6000) => {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toast').replaceChildren(), ms);
 };
+// Problems stay on screen until they are closed or the next button is pressed.
+const problem = message => {
+  toast(message);
+  clearTimeout(toastTimer);
+  $('toast').append(h('button', { type: 'button', textContent: 'Close', onclick: () => $('toast').replaceChildren() }));
+};
 
 async function api(path, body) {
   const res = await fetch(SERVICE + path, {
@@ -40,7 +46,8 @@ async function api(path, body) {
 const busy = (button, job) => async () => {
   if (button.disabled) return;
   button.disabled = true;
-  try { await job(); } catch (err) { if (!(err instanceof EditError) && !err.status) console.error(err); toast(err.message, 12000); }
+  $('toast').replaceChildren();
+  try { await job(); } catch (err) { if (!(err instanceof EditError) && !err.status) console.error(err); problem(err.message); }
   finally { button.disabled = false; }
 };
 const action = (label, job, className = '') => {
@@ -406,7 +413,7 @@ function select(key, scroll, pictures = []) {
     const file = h('input', { type: 'file', accept: 'image/*' });
     file.onchange = async () => {
       if (!file.files[0]) return;
-      try { const src = await addPicture(file.files[0]); set({ [name]: src }); select(key); } catch (err) { toast(err.message); }
+      try { const src = await addPicture(file.files[0]); set({ [name]: src }); select(key); } catch (err) { problem(err.message); }
     };
     kids.push(h('img', { src: ed.images[now[name]] ? dataUrl(now[name]) : now[name], alt: '' }),
       h('label', {}, 'Choose a new picture', file));

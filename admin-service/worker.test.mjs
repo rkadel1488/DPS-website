@@ -14,14 +14,20 @@ const STAFF = {
   asha: { fields: { name: { stringValue: 'Asha' }, website: { booleanValue: true } } },
   planner: { fields: { name: { stringValue: 'Planner only' } } },
 };
-let hub;
+let hub, failSaves = 0, savedAnyway = false;
 globalThis.fetch = async (url, init) => {
   if (url.includes('firestore')) {
     const uid = url.split('/').at(-1);
     if (uid === 'expired') return Response.json({}, { status: 401 });
     return STAFF[uid] ? Response.json(STAFF[uid]) : Response.json({}, { status: 403 });
   }
-  return Response.json(hub.handle(JSON.parse(init.body)));
+  const query = JSON.parse(init.body);
+  if (query.query.startsWith('mutation') && failSaves > 0) {
+    failSaves--;
+    if (savedAnyway) hub.handle(query);
+    return Response.json({ message: 'Something went wrong' }, { status: 502 });
+  }
+  return Response.json(hub.handle(query));
 };
 const call = async (path, body, uid = 'asha') => {
   const res = await worker.fetch(new Request('https://w' + path, {
@@ -87,6 +93,23 @@ test('pictures are checked by content, not by name', async () => {
   assert.equal((await send(png, 'png', false)).status, 400);
   assert.equal((await send(png, 'png')).status, 200);
   assert.match(hub.get('facilities.html').toString(), /alt="Lab &quot;new&quot;"/);
+});
+
+test('a passing GitHub fault is retried, and never publishes twice', async () => {
+  const publish = async text => {
+    const { html, commit } = await call('/page?page=about.html');
+    const i = parse(html).nodes.find(n => n.text && !n.shared).i;
+    const before = hub.commits.length;
+    const { status } = await call('/publish', { page: 'about.html', commit, edits: { texts: { [i]: text } } });
+    return [status, hub.commits.length - before];
+  };
+  failSaves = 1;
+  assert.deepEqual(await publish('Retry one'), [200, 1]);
+  failSaves = 1; savedAnyway = true;
+  assert.deepEqual(await publish('Retry two'), [200, 1]);
+  failSaves = 2; savedAnyway = false;
+  assert.deepEqual(await publish('Retry three'), [502, 0]);
+  assert.equal(failSaves, 0);
 });
 
 test('a banner background picture can be replaced', async () => {
