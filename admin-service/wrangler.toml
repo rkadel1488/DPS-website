@@ -1,3 +1,4 @@
+# Cloudflare deploys this folder by itself when it changes on main (dps-website-editor > Settings > Builds).
 name = "dps-website-editor"
 main = "worker.js"
 compatibility_date = "2026-06-01"
