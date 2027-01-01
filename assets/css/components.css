@@ -1267,7 +1267,7 @@ dialog.modal-dialog::backdrop {
 
 @media (max-width: 480px) {
   .gallery-grid {
-    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
   .hero-controls {
     display: none;
@@ -1432,7 +1432,7 @@ dialog.modal-dialog::backdrop {
 
 .staff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -1498,8 +1498,6 @@ dialog.modal-dialog::backdrop {
   .principal-panel { flex-wrap: wrap; gap: 1.25rem; padding: 1.75rem; margin-bottom: 2.5rem; }
   .principal-icon { width: 64px; height: 64px; font-size: 1.75rem; }
   .principal-badge { margin-left: 0; }
-  .staff-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.5rem; padding: 4px 1.5rem; scrollbar-width: none; }
-  .staff-filters .filter-btn { flex: none; }
   .staff-grid { gap: 0.75rem; }
   .faculty-photos { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 0.75rem; }
   .faculty-photo:nth-child(6), .faculty-photo:nth-child(11) { grid-column: auto; }
@@ -1507,3 +1505,18 @@ dialog.modal-dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .staff-card, .faculty-photo img { transition: none; }
 }
+
+/* Result shown under a form after sending */
+.form-message { margin-top: 1rem; padding: 0.9rem 1.1rem; border-radius: var(--radius-md); border: 1px solid; font-size: 0.95rem; line-height: 1.5; text-align: left; }
+.form-message.success { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.form-message.error { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+.form-message a { color: inherit; text-decoration: underline; }
+
+/* Privacy Policy, Terms & Conditions */
+.legal { max-width: 760px; }
+.legal h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+.legal p, .legal li { line-height: 1.75; color: var(--dps-text-main); }
+.legal p { margin: 0 0 1rem; }
+.legal ul { margin: 0 0 1rem; padding-left: 1.25rem; list-style: disc; }
+.legal li { margin-bottom: 0.4rem; }
+.legal a { color: var(--dps-green-accent); text-decoration: underline; }

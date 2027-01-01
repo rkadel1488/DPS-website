@@ -131,7 +131,7 @@ test('a shared change reaches all pages once, survives a page undo, and can be u
   await rename('Our Professional Educators', 'Team');
   const pageChange = (await call('/history')).changes[0].commit;
   const item = { text: 'Mission &amp; Vision', href: 'mission-and-vision.html' };
-  assert.equal((await call('/shared', { ...item, newText: 'Goals & Values' })).pages, 19);
+  assert.equal((await call('/shared', { ...item, newText: 'Goals & Values' })).pages, Object.keys(PAGES).length);
   for (const p of Object.keys(PAGES)) assert.match(hub.get(p).toString(), /Goals &amp; Values/, p);
   await call('/undo', { commit: pageChange });
   assert.match(faculty(), /Our Professional Educators/);

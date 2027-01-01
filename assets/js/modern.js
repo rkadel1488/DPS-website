@@ -27,13 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
   ['play', 'pause'].forEach(name => video.addEventListener(name, showState));
   showState();
 
-  // Photo strip: arrows, and back to the start when a filter is chosen.
-  const strip = document.querySelector('.gallery-grid');
-  const slide = (dir) => strip.scrollBy({ left: dir * strip.clientWidth * 0.7, behavior: still ? 'auto' : 'smooth' });
-  document.querySelector('[data-strip="prev"]').addEventListener('click', () => slide(-1));
-  document.querySelector('[data-strip="next"]').addEventListener('click', () => slide(1));
-  document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => strip.scrollTo({ left: 0 })));
-
   // Light under the cursor on buttons.
   document.addEventListener('pointermove', (e) => {
     const btn = e.target.closest?.('.btn');

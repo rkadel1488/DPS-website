@@ -971,3 +971,21 @@ ul, ol {
     font-size: 0.6875rem;
   }
 }
+
+.footer-top-grid > * { min-width: 0; }
+.footer-contact-item > span { min-width: 0; overflow-wrap: break-word; }
+.footer-contact-item a { color: inherit; }
+.footer-contact-item a:hover { color: var(--dps-gold); }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }
+
+/* Column layouts written in the pages themselves */
+@media (max-width: 1080px) {
+  [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 768px) {
+  [style*="columns: 1fr 1fr"], [style*="columns: 1.1fr"], [style*="columns: 1.8fr"],
+  [style*="repeat(3, 1fr)"], [style*="repeat(4, 1fr)"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .fit-table { font-size: 0.85rem; }
+  .fit-table :is(th, td) { width: auto !important; padding: 0.7rem 0.5rem !important; }
+  .fit-table .pub-badge { padding: 0.15rem 0.4rem; font-size: 0.75rem; }
+}
