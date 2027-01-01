@@ -34,7 +34,23 @@ const VOID = new Set('area base br col embed hr img input link meta source track
 const TOKEN = /<!--[\s\S]*?-->|<!doctype[^>]*>|<(script|style|svg|textarea|select|title|iframe|noscript|video)\b[^>]*>[\s\S]*?<\/\1\s*>|<\/([a-z][\w-]*)\s*>|<([a-z][\w-]*)((?:"[^"]*"|'[^']*'|[^"'>])*)>/gi;
 const SHARED_CLASS = /\sclass="(?:[^"]*\s)?(announcement-bar|main-nav-wrapper|mobile-drawer|site-footer)[\s"]/;
 
+// A picture added where the page had none. Every page carries this spare one, and edits place copies of it.
+const NEW_PICTURE = '<figure class="added-picture"><img src="assets/images/dps-crest.webp" alt="" loading="lazy"><figcaption>Caption</figcaption></figure>';
+
+// page = { src, root, nodes, full, spare }. full is src followed by the spare picture, and node positions count in it.
 export function parse(src, inBody = false) {
+  const page = read(src, inBody);
+  if (inBody) return page;
+  const extra = read(NEW_PICTURE, true);
+  for (const node of extra.nodes) {
+    node.i += page.nodes.length;
+    for (const at of ['start', 'openEnd', 'closeStart', 'end']) node[at] += src.length;
+  }
+  extra.root.parent = page.root;
+  return { ...page, full: src + NEW_PICTURE, nodes: [...page.nodes, ...extra.nodes], spare: extra.nodes[0] };
+}
+
+function read(src, inBody) {
   const root = { tag: '#root', kids: [], openEnd: 0, closeStart: src.length };
   const nodes = [];
   let open = root, last = 0;
@@ -68,7 +84,7 @@ export function parse(src, inBody = false) {
     }
   }
   if (open !== root) fail(`The page has an unclosed <${open.tag}> tag.`);
-  return { src, root, nodes };
+  return { src, full: src, root, nodes };
 }
 
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -110,20 +126,22 @@ export function getAttr(tag, name) {
 // The picture behind a section, set in its style attribute.
 const BACKGROUND = /url\((['"]?)(assets\/images\/[^'")]+)\1\)/;
 export const getBackground = tag => BACKGROUND.exec(getAttr(tag, 'style') ?? '')?.[2] ?? null;
+// Words about a picture that are kept on the item around it.
+export const captionAttr = tag => ['data-caption', 'title'].find(name => getAttr(tag, name) !== null);
 function setAttr(tag, name, value) {
   const attr = ` ${name}="${escape(value)}"`;
   const pattern = new RegExp(`\\s${name}\\s*=\\s*(?:"[^"]*"|'[^']*')`, 'i');
   return pattern.test(tag) ? tag.replace(pattern, () => attr) : tag.replace(/\s*\/?>$/, () => attr + '>');
 }
 
-// edits = { texts: {key: text}, attrs: {key: {href|src|alt|background}}, orders: {key: [child, ...]} }
+// edits = { texts: {key: text}, attrs: {key: {href|src|alt|background|caption|notice}}, orders: {key: [child, ...]} }
 // A key is the node's number in the page, or "c1/12" for node 12 inside copy c1.
-// A child is "12", or "c1:12" for a new copy (c1) of node 12.
+// A child is "12", or "c1:12" for a new copy (c1) of node 12. Node 12 may also be page.spare, the new picture.
 // options.raw is for applyShared only: its texts are already escaped.
 // options.mark adds data-e="key" for the editor; options.shared allows edits to shared parts;
 // options.image lets the editor show a picture that is not uploaded yet.
 export function render(page, edits, options = {}) {
-  const { src, root, nodes } = page;
+  const { full: src, root, nodes } = page;
   const { texts = {}, attrs = {}, orders = {} } = edits;
   const copies = new Set();
   const allowed = node => {
@@ -148,12 +166,17 @@ export function render(page, edits, options = {}) {
       allowed(node);
       for (const [name, value] of Object.entries(attrs[key])) {
         if (node.tag === 'a' && name === 'href') tag = setAttr(tag, name, checkLink(value));
-        else if (node.tag === 'img' && name === 'src') tag = setAttr(tag, name, options.image?.(value) ?? checkImage(value));
+        else if (node.tag === 'img' && name === 'src') {
+          // onerror would bring the old picture back.
+          tag = setAttr(tag, name, options.image?.(value) ?? checkImage(value)).replace(/\sonerror\s*=\s*(?:"[^"]*"|'[^']*')/i, '');
+        }
         else if (name === 'background' && getBackground(tag)) {
           const url = `url('${options.image?.(value) ?? checkImage(value)}')`;
           tag = tag.replace(BACKGROUND, () => url);
         }
         else if (node.tag === 'img' && name === 'alt' && typeof value === 'string' && value.length <= 300) tag = setAttr(tag, name, value);
+        else if (name === 'caption' && captionAttr(tag) && typeof value === 'string' && value.length <= 300) tag = setAttr(tag, captionAttr(tag), value);
+        else if (name === 'notice' && getAttr(tag, 'data-notice') && (value === 'on' || value === 'off')) tag = setAttr(tag, 'data-notice', value);
         else fail('That change is not allowed.');
       }
     }
@@ -173,16 +196,17 @@ export function render(page, edits, options = {}) {
     const used = new Set();
     return order.map(entry => {
       const m = /^(?:(c\d{1,4}):)?(\d{1,6})$/.exec(entry);
-      const k = m ? node.kids.indexOf(nodes[m[2]]) : -1;
+      const isNew = m?.[1] && page.spare && nodes[m[2]] === page.spare;
+      const k = isNew ? 0 : m ? node.kids.indexOf(nodes[m[2]]) : -1;
       const seen = m?.[1] ? copies : used;
       if (k < 0 || seen.has(m[1] ?? m[2])) fail('Those items cannot be rearranged.');
       seen.add(m[1] ?? m[2]);
-      return gapBefore(node, k) + draw(node.kids[k], m[1] ? m[1] + '/' : prefix);
+      return gapBefore(node, k) + draw(isNew ? page.spare : node.kids[k], m[1] ? m[1] + '/' : prefix);
     }).join('') + tail;
   };
 
   const top = root.kids.map((kid, k) => gapBefore(root, k) + draw(kid, '')).join('');
-  return top + src.slice(root.kids.length ? root.kids.at(-1).end : 0);
+  return top + page.src.slice(root.kids.length ? root.kids.at(-1).end : 0);
 }
 
 // ---- Shared parts: notice bar, menu, phone menu, footer ----

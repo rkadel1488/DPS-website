@@ -47,6 +47,8 @@ h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
 .panel hr { border: 0; border-top: 1px solid #eee8da; margin: 1.1rem 0; }
 .panel img { display: block; max-width: 100%; max-height: 180px; margin-bottom: .75rem; border-radius: 8px; background: #eee; }
 .tools { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .9rem; }
+.form { background: #fff; border: 1px solid #e3dccb; border-radius: 12px; padding: 1.25rem; }
+.form img { display: block; max-width: 100%; max-height: 320px; margin-bottom: 1rem; border-radius: 8px; }
 .items button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eee8da; border-radius: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 dialog { width: min(900px, calc(100vw - 2rem)); border: 0; border-radius: 14px; padding: 1.25rem; }
