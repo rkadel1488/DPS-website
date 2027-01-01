@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileDrawer();
   initHeroSlider();
   initGalleryFilter();
+  initStaffDirectory();
   initLightboxModal();
   initVideoModal();
   initFaqSearch();
@@ -197,6 +198,41 @@ function initGalleryFilter() {
       });
     });
   });
+}
+
+/* ==========================================================================
+   4B. FACULTY DIRECTORY SEARCH & FILTER
+   ========================================================================== */
+function initStaffDirectory() {
+  const search = document.getElementById('staffSearch');
+  if (!search) return;
+
+  const btns = document.querySelectorAll('.staff-filters .filter-btn');
+  const cards = document.querySelectorAll('.staff-card');
+  let filter = 'all';
+
+  const update = () => {
+    const query = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(card => {
+      const text = card.querySelector('.staff-name').textContent + '\n' + card.querySelector('.staff-role').textContent;
+      card.hidden = !(filter === 'all' || card.dataset.dept.split(' ').includes(filter)) || !text.toLowerCase().includes(query);
+      if (!card.hidden) shown++;
+    });
+    document.getElementById('staffCount').textContent = shown;
+    document.querySelector('.staff-empty').hidden = shown > 0;
+  };
+
+  search.addEventListener('input', update);
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    filter = btn.dataset.filter;
+    btns.forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn);
+    });
+    update();
+  }));
+  update(); // the browser may have kept an earlier search
 }
 
 /* ==========================================================================
