@@ -1,7 +1,5 @@
 /* Polished & elegant redesign. Loaded after components.css. */
 
-.header-top-info { display: none; } /* repeated in the notice bar and footer */
-
 section[id] { scroll-margin-top: 5rem; }
 
 /* ---------- Full-screen video opening ---------- */
@@ -118,17 +116,10 @@ section[id] { scroll-margin-top: 5rem; }
 .timeline-year { display: block; font-family: var(--font-serif); font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; color: var(--dps-green-dark); margin: 1.1rem 0 0.35rem; }
 .timeline p { font-size: 0.875rem; line-height: 1.5; color: var(--dps-text-muted); margin: 0 0 0.5rem; }
 
-/* ---------- Swipeable strips ---------- */
-.gallery-grid { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(50% - 50vw); padding: 0.5rem max(1.5rem, calc(50vw - var(--container-max) / 2 + 1.5rem)); scroll-padding-inline: max(1.5rem, calc(50vw - var(--container-max) / 2 + 1.5rem)); }
-.gallery-grid::-webkit-scrollbar { display: none; }
-.gallery-item { flex: 0 0 auto; width: 300px; height: 400px; scroll-snap-align: start; border-radius: var(--radius-xl); }
-.gallery-item:nth-child(3n + 2) { width: 520px; }
+/* ---------- Photo grid ---------- */
+.gallery-item { border-radius: var(--radius-lg); }
 .gallery-item-overlay { opacity: 1; background: linear-gradient(0deg, rgba(0, 30, 23, 0.85) 0%, transparent 45%); }
-#celebration { overflow: clip; }
-.strip-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
-.strip-arrows { display: flex; gap: 0.625rem; }
-.strip-arrows button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--dps-border-strong); background: var(--dps-surface); color: var(--dps-green-primary); cursor: pointer; transition: background 250ms, color 250ms; }
-.strip-arrows button:hover { background: var(--dps-green-primary); color: #fff; }
+.strip-foot { margin-top: 2rem; }
 .gallery-filter-nav { justify-content: flex-start; }
 
 /* ---------- Videos, testimonials, FAQ ---------- */
@@ -182,15 +173,13 @@ section[id] { scroll-margin-top: 5rem; }
   .bento-tile:not(.big) p { display: none; }
   .bento-tile h3 { font-size: 1.1rem; }
   .bento-arrow { top: 0.75rem; right: 0.75rem; width: 36px; height: 36px; }
-  .gallery-item, .gallery-item:nth-child(3n + 2) { width: 74vw; height: 340px; }
-  .gallery-filter-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 1.25rem; }
-  .filter-btn { flex: none; }
-  .videos-grid, .testimonials-grid { display: flex; gap: 1rem; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -1.5rem; padding-inline: 1.5rem; scroll-padding-inline: 1.5rem; }
-  .video-card, .testimonial-card { flex: 0 0 82%; scroll-snap-align: start; }
+  .gallery-filter-nav { margin-bottom: 1.25rem; }
+  .gallery-item { height: 170px; }
+  .gallery-item-overlay { padding: 0.75rem; }
 }
 
 /* ---------- Reduced motion: everything visible and still ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .partners-wrap { overflow-x: auto; }
+  .partners-wrap { flex-wrap: wrap; gap: 1rem 0; }
 }

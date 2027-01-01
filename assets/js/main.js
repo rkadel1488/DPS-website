@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounter();
   initForms();
   initBackgroundVideo();
+  initCopyrightYear();
 });
 
 /* ==========================================================================
@@ -49,19 +50,31 @@ function initMobileDrawer() {
 
   if (!drawer || !toggleBtn) return;
 
+  drawer.inert = true; // keep the closed menu out of keyboard and screen reader reach
+  toggleBtn.setAttribute('aria-expanded', 'false');
+
   function openDrawer() {
+    drawer.inert = false;
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    closeBtn?.focus({ preventScroll: true });
     drawer.classList.add('open');
     if (overlay) overlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
   function closeDrawer() {
+    if (drawer.contains(document.activeElement)) toggleBtn.focus({ preventScroll: true });
+    drawer.inert = true;
+    toggleBtn.setAttribute('aria-expanded', 'false');
     drawer.classList.remove('open');
     if (overlay) overlay.classList.remove('active');
     document.body.style.overflow = '';
   }
 
   toggleBtn.addEventListener('click', openDrawer);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
   if (overlay) overlay.addEventListener('click', closeDrawer);
 
@@ -388,6 +401,15 @@ const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz48w-2MhjC3pNw3L
 
 function initForms() {
   document.querySelectorAll('form[data-form]').forEach(form => {
+    const message = document.createElement('div');
+    message.setAttribute('role', 'status');
+    form.after(message);
+    const show = (kind, text) => {
+      message.className = kind && `form-message ${kind}`;
+      message.innerHTML = text; // only text written in this file or the page, never what a visitor typed
+      if (kind) message.scrollIntoView({ block: 'nearest' });
+    };
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
@@ -397,6 +419,7 @@ function initForms() {
       const body = new URLSearchParams({ form: form.dataset.form });
       new Set(data.keys()).forEach(key => body.set(key, data.getAll(key).join(', ')));
 
+      show('', '');
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
 
@@ -407,11 +430,11 @@ function initForms() {
         if (!result.ok) throw new Error('Submission was rejected');
 
         if (form.id === 'feedbackForm') showFeedbackSuccess();
-        else alert(form.dataset.success);
+        else show('success', form.dataset.success);
         form.reset();
       } catch (err) {
         console.error('Form submission failed:', err);
-        alert('Sorry, we could not confirm that your form was sent. Please try again, or contact us at +977 9820756608 or tn.dps2026@gmail.com.');
+        show('error', 'Sorry, we could not confirm that your form was sent. Please try again, or contact us at <a href="tel:+9779820756608">+977 9820756608</a> or <a href="mailto:tn.dps2026@gmail.com">tn.dps2026@gmail.com</a>.');
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalText;
@@ -452,3 +475,10 @@ function initBackgroundVideo() {
   });
 }
 
+/* ==========================================================================
+   11. COPYRIGHT YEAR
+   ========================================================================== */
+function initCopyrightYear() {
+  const text = document.querySelector('.footer-bottom div')?.firstChild;
+  if (text) text.textContent = text.textContent.replace(/\b20\d\d\b/, new Date().getFullYear());
+}

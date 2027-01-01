@@ -22,6 +22,8 @@ export const PAGES = {
   'gallery.html': 'Gallery',
   'contact.html': 'Contact',
   'admissions.html': 'Admissions',
+  'privacy-policy.html': 'Privacy Policy',
+  'terms-and-conditions.html': 'Terms & Conditions',
 };
 
 export class EditError extends Error {}
@@ -222,7 +224,7 @@ export function applyShared(page, change, onClash) {
 }
 
 // Same result as applyShared(parse(src), change), but reads only the shared parts.
-// The free Cloudflare plan allows 10 ms of work, and one change touches all 19 pages.
+// The free Cloudflare plan allows 10 ms of work, and one change touches all 21 pages.
 const SHARED_HTML = /<div class="announcement-bar">[\s\S]*?(?=\s*(?:<!--[^>]*-->\s*)?<header\b)|<(header|aside|footer)\b[^>]*>[\s\S]*?<\/\1>/g;
 export const applySharedFast = (src, change, onClash) =>
   src.replace(SHARED_HTML, part => applyShared(parse(part, true), change, onClash));
