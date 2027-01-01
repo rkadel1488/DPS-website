@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryFilter();
   initStaffDirectory();
   initLightboxModal();
+  initNoticePopup();
   initVideoModal();
   initFaqSearch();
   initStatsCounter();
@@ -283,6 +284,26 @@ function initLightboxModal() {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.close();
   });
+}
+
+/* Pop-up notice on the home page: shown once per visit, and again when the picture changes. */
+async function initNoticePopup() {
+  const popup = document.querySelector('[data-notice="on"]');
+  if (!popup) return;
+  const img = popup.querySelector('img');
+  const link = popup.querySelector('a');
+  if (link.getAttribute('href') === '#') link.removeAttribute('href');
+  popup.querySelector('.modal-close-btn').addEventListener('click', () => popup.close());
+  popup.addEventListener('click', (e) => {
+    if (e.target === popup) popup.close();
+  });
+
+  const seen = 'notice:' + img.getAttribute('src');
+  // Storage can be blocked. The notice then shows on every visit to the page.
+  try { if (sessionStorage.getItem(seen)) return; } catch { /* show it */ }
+  try { await img.decode(); } catch { return; } // no empty box if the picture cannot load
+  popup.showModal();
+  try { sessionStorage.setItem(seen, '1'); } catch { /* shown again next time */ }
 }
 
 /* ==========================================================================

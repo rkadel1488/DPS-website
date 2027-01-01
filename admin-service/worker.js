@@ -121,7 +121,7 @@ async function publishPage(env, by, { page, commit, edits, images }) {
   for (const [path] of html.matchAll(/assets\/images\/uploads\/[^"')]+/g)) {
     if (!now.includes(path) && !pictures.some(([p]) => p === path)) stop(400, 'A new picture is missing. Please choose it again.');
   }
-  return save(env, head, `${PAGES[page]} page changed`, { kind: 'page', by, page }, [[page, base64(html)], ...pictures]);
+  return save(env, head, Object.values(edits.attrs ?? {}).some(a => a.notice) ? 'Pop-up notice changed' : `${PAGES[page]} page changed`, { kind: 'page', by, page }, [[page, base64(html)], ...pictures]);
 }
 
 // Writes `change` on every page. merged = the new value was already in use somewhere,

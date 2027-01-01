@@ -126,6 +126,44 @@ test('a banner background picture can be replaced', async () => {
   assert.ok(hub.get(path).equals(bytes));
 });
 
+const WEBP = n => Buffer.concat([Buffer.from('RIFF0000WEBP'), Buffer.alloc(20, n)]);
+const uploadPath = bytes => `assets/images/uploads/${createHash('sha256').update(bytes).digest('hex').slice(0, 32)}.webp`;
+
+test('new pictures can be added where the page had none, and undone', async () => {
+  const { html, commit } = await call('/page?page=about.html');
+  const { nodes, spare } = parse(html);
+  const [, img, , words] = nodes.slice(spare.i), path = uploadPath(WEBP(1));
+  const section = nodes.find(n => n.tag === 'section' && !n.shared), order = section.parent.kids.map(k => String(k.i));
+  const send = entry => call('/publish', { page: 'about.html', commit, images: { [path]: WEBP(1).toString('base64') }, edits: {
+    orders: { [section.parent.i]: [...order, entry] }, attrs: { [`c1/${img.i}`]: { src: path, alt: 'Hall' } }, texts: { [`c1/${words.i}`]: 'New <b>hall' },
+  } });
+  assert.equal((await send(String(spare.i))).status, 400);
+  assert.equal((await send(`c1:${spare.i}`)).status, 200);
+  const after = hub.get('about.html').toString(), added = `<figure class="added-picture"><img src="${path}" alt="Hall" loading="lazy"><figcaption>New &lt;b&gt;hall</figcaption></figure>`;
+  assert.ok(after.includes(added));
+  assert.ok(after.endsWith('</html>\n') || after.endsWith('</html>'));
+  await call('/undo', { commit: (await call('/history')).changes[0].commit });
+  assert.equal(hub.get('about.html').toString(), html);
+});
+
+test('the pop-up notice can be shown and stopped, and nothing else on the page changes', async () => {
+  const path = uploadPath(WEBP(2));
+  const publish = async (attrs, images) => {
+    const { html, commit } = await call('/page?page=index.html'), { nodes, src } = parse(html);
+    const box = nodes.find(n => !n.text && src.slice(n.start, n.openEnd).includes('data-notice=')), part = tag => nodes.find(n => n.tag === tag && n.start > box.start).i;
+    return call('/publish', { page: 'index.html', commit, images, edits: { attrs: attrs(box.i, part('a'), part('img')) } });
+  };
+  const start = hub.get('index.html').toString();
+  assert.equal((await publish(box => ({ [box]: { notice: 'on" onclick="x' } }))).status, 400);
+  assert.equal((await publish((box, a) => ({ [a]: { notice: 'on' } }))).status, 400);
+  assert.equal((await publish((box, a, img) => ({ [box]: { notice: 'on' }, [a]: { href: 'admissions.html' }, [img]: { src: path, alt: 'Holiday' } }), { [path]: WEBP(2).toString('base64') })).status, 200);
+  assert.match(hub.get('index.html').toString(), new RegExp(`data-notice="on"[\\s\\S]*<a href="admissions.html"><img src="${path}" alt="Holiday"></a>`));
+  assert.equal((await call('/history')).changes[0].title, 'Pop-up notice changed');
+  assert.equal((await publish(box => ({ [box]: { notice: 'off' } }))).status, 200);
+  await call('/undo', { commit: (await call('/history')).changes.at(-1).commit });
+  assert.equal(hub.get('index.html').toString(), start);
+});
+
 test('a shared change reaches all pages once, survives a page undo, and can be undone', async () => {
   const start = Object.fromEntries(Object.keys(PAGES).map(p => [p, hub.get(p).toString()]));
   await rename('Our Professional Educators', 'Team');

@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
 import { getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-import { PAGES, EditError, parse, render, formatText, checkLink, getAttr, getBackground, sharedItems, applySharedFast, contactReplacer, stillFits, tidy } from './page-engine.js';
+import { PAGES, EditError, parse, render, formatText, checkLink, getAttr, getBackground, captionAttr, sharedItems, applySharedFast, contactReplacer, stillFits, tidy } from './page-engine.js';
 
 // The key below only names the project. Who may publish is decided by the publishing service.
 const LOCAL = location.hostname === 'localhost';
@@ -99,6 +99,13 @@ const editScript = () => {
     if (on) {
       find(on)?.classList.add('e-on');
       if (scroll) find(on)?.scrollIntoView({ block: 'center' });
+      // Blocks around the item that have room for a new picture below them (not inside a row, a link or a list).
+      const spots = [];
+      for (let el = find(on); el && el !== document.body; el = el.parentElement) {
+        if (el.dataset.e && ['block', 'flow-root'].includes(getComputedStyle(el.parentElement).display)
+          && getComputedStyle(el).position !== 'absolute' && !el.parentElement.closest('a,button,p,ul,ol,table,figure,form,dialog')) spots.push(el.dataset.e);
+      }
+      parent.postMessage({ on, spots }, '*');
     }
   });
 };
@@ -139,7 +146,7 @@ async function show(name) {
   for (const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-current', b.dataset.view === name);
   view.replaceChildren(h('p', { textContent: 'Loading…' }));
   try {
-    const kids = await { pages: pagesView, shared: sharedView, history: historyView }[name]();
+    const kids = await { pages: pagesView, notice: noticeView, shared: sharedView, history: historyView }[name]();
     if (shownView === name) view.replaceChildren(...kids);
   } catch (err) {
     if (shownView === name) view.replaceChildren(h('p', { className: 'error', textContent: err.message }), action('Try again', () => show(name)));
@@ -234,6 +241,64 @@ async function sharedView() {
   ];
 }
 
+// The notice is a hidden box on the Home page. Each publish starts from the newest Home page.
+async function noticeView() {
+  const load = async () => {
+    const { html, commit } = await api('/page?page=index.html');
+    const model = parse(html), find = test => model.nodes.find(test);
+    const box = find(n => !n.text && getAttr(source(model, n), 'data-notice'));
+    if (!box) throw new Error('The Home page has no place for a pop-up notice.');
+    const inside = tag => find(n => n.tag === tag && n.start > box.start && n.end < box.end);
+    return { commit, model, box, link: inside('a'), img: inside('img') };
+  };
+  const now = await load();
+  const value = (part, name) => decode(getAttr(source(now.model, now[part]), name) ?? '');
+  const on = value('box', 'data-notice') === 'on', used = value('link', 'href') !== '#' || on || value('img', 'src').includes('/uploads/');
+  const images = {};
+  let src = used ? value('img', 'src') : '';
+
+  const shown = h('img', { src, alt: '', hidden: !src });
+  const file = h('input', { type: 'file', accept: 'image/*' });
+  const words = h('textarea', { value: used ? value('img', 'alt') : '', maxLength: 300 });
+  const link = h('input', { value: value('link', 'href').replace(/^#$/, ''), placeholder: 'admissions.html or https://…' });
+  link.setAttribute('list', 'noticePages');
+  file.onchange = busy(file, async () => {
+    if (!file.files[0]) return;
+    for (const old of Object.keys(images)) delete images[old];
+    src = await addPicture(file.files[0], images);
+    Object.assign(shown, { src: dataUrl(src, images), hidden: false });
+  });
+  const publish = async (title, text, yes, attrs) => {
+    const fresh = await load();
+    const edits = { attrs: attrs(fresh) };
+    const html = render(fresh.model, edits, { image: path => images[path] && dataUrl(path, images) });
+    if (!await ask(title, text, yes, inFrame(html, 'index.html', previewScript))) return;
+    await api('/publish', { page: 'index.html', commit: fresh.commit, edits, images });
+    toast('Published. The website updates in about 1–2 minutes.', 10000);
+    await show('notice');
+  };
+  return [
+    h('h1', { textContent: 'Pop-up notice' }),
+    h('p', { className: 'hint', textContent: 'A picture that opens over the Home page. Each visitor sees it once per visit, and again when you change the picture.' }),
+    h('p', {}, h('span', { className: 'badge', textContent: on ? 'Showing on the website now' : 'Not showing' })),
+    h('div', { className: 'form' }, shown,
+      h('label', {}, used ? 'Choose a new picture' : 'Choose the notice picture', file),
+      h('label', {}, 'What the notice says (for people who cannot see the picture)', words),
+      h('label', {}, 'Page to open when the picture is clicked (optional)', link),
+      h('datalist', { id: 'noticePages' }, ...Object.entries(PAGES).map(([p, t]) => h('option', { value: p, textContent: t }))),
+      h('div', { className: 'tools' },
+        action('Preview and publish', () => {
+          if (!src) throw new Error('Choose a picture first.');
+          if (!words.value.trim()) throw new Error('Type what the notice says.');
+          const href = link.value.trim() ? checkLink(link.value.trim()) : '#';
+          return publish('Publish this notice?', 'Everyone who opens the Home page will see it.', 'Publish',
+            at => ({ [at.box.i]: { notice: 'on' }, [at.link.i]: { href }, [at.img.i]: { src, alt: words.value.trim() } }));
+        }, 'primary'),
+        on && action('Stop showing it', () => publish('Stop showing the notice?', 'The notice will no longer open on the Home page. You can publish it again later.', 'Stop showing it',
+          at => ({ [at.box.i]: { notice: 'off' } })), 'danger'))),
+  ];
+}
+
 async function historyView() {
   const { changes } = await api('/history');
   if (!changes.length) return [h('h1', { textContent: 'History' }), h('p', { textContent: 'Nothing has been published from here yet.' })];
@@ -271,9 +336,10 @@ const panel = $('panel'), frame = $('frame');
 const emptyEdits = () => ({ texts: {}, attrs: {}, orders: {} });
 const changeCount = () => Object.values(ed.edits).reduce((n, group) => n + Object.keys(group).length, 0);
 const at = key => { const [, prefix = '', i] = /^(c\d+\/)?(\d+)$/.exec(key); return { prefix, node: ed.model.nodes[i] }; };
-const markup = node => ed.model.src.slice(node.start, node.text ? node.end : node.openEnd);
+const source = (model, node) => model.full.slice(node.start, node.text ? node.end : node.openEnd);
+const markup = node => source(ed.model, node);
 const marked = () => withoutScripts(render(ed.model, ed.edits, { mark: true, image: src => ed.images[src] && dataUrl(src) }));
-const dataUrl = src => `data:image/${src.split('.').pop().replace('jpg', 'jpeg')};base64,${ed.images[src]}`;
+const dataUrl = (src, images = ed.images) => `data:image/${src.split('.').pop().replace('jpg', 'jpeg')};base64,${images[src]}`;
 
 async function openEditor(page) {
   const { html, commit } = await api('/page?page=' + page);
@@ -330,12 +396,18 @@ const put = (group, key, value) => { if (value === undefined) delete ed.edits[gr
 
 addEventListener('message', e => {
   const known = key => /^(c\d+\/)?\d+$/.test(key) && at(key).node;
-  if (ed && !ed.preview && e.source === frame.contentWindow && known(e.data?.key)) select(e.data.key, false, e.data.pictures.filter(known));
+  if (!ed || ed.preview || e.source !== frame.contentWindow) return;
+  if (known(e.data?.key)) select(e.data.key, false, e.data.pictures.filter(known));
+  if (e.data?.spots && e.data.on === ed.selected) offerBelow(e.data.spots.filter(known));
 });
 
 // Repeated items, such as cards, photos or list rows: neighbours built the same way.
 const looks = node => [node.tag, getAttr(markup(node), 'class'), ...node.kids.map(k => k.tag ?? 't')].join();
-const repeats = node => !node.text && !['section', 'button', 'input', 'label', 'br', 'i', 'td', 'th'].includes(node.tag) && node.parent.kids?.every(k => !k.text)
+const isPicture = node => node.tag === 'img' || !node.text && !!getBackground(markup(node));
+const inside = node => [node, ...(node.kids ?? []).flatMap(inside)];
+// A picture put there with "Add a picture below this", before or after it is published.
+const isAdded = node => !node.text && /\badded-picture\b/.test(getAttr(markup(node), 'class'));
+const repeats = node => isAdded(node) || !node.text && (node.tag !== 'button' || inside(node).some(isPicture)) && !['section', 'input', 'label', 'br', 'i', 'td', 'th'].includes(node.tag) && node.parent.kids?.every(k => !k.text)
   && node.parent.kids.filter(k => looks(k) === looks(node)).length > 1;
 // Where an item sits: the key of its container, and its name in that container's order.
 function place(key) {
@@ -362,6 +434,67 @@ function copyItem(from, node, to) {
     }
   }
 }
+
+// Lets staff choose new pictures and name each one. add({ src, name }, n) then puts them on the page.
+function addPictures(label, hint, add) {
+  const box = h('div'), file = h('input', { type: 'file', accept: 'image/*', multiple: true });
+  file.onchange = busy(file, async () => {
+    const chosen = [];
+    for (const f of file.files) chosen.push({ src: await addPicture(f, ed.images, chosen.map(c => c.src)), name: h('input', { maxLength: 300 }) });
+    if (!chosen.length) return;
+    box.replaceChildren(
+      ...chosen.flatMap(c => [h('img', { src: dataUrl(c.src), alt: '' }), h('label', {}, 'Name of this picture', c.name)]),
+      h('div', { className: 'tools' }, action('Add to the page', () => {
+        if (chosen.some(c => !c.name.value.trim())) throw new Error('Give every picture a name.');
+        remember();
+        add(chosen.map(c => ({ src: c.src, name: c.name.value.trim() })));
+      }, 'primary'), action('Cancel', () => select(ed.selected))));
+    chosen[0].name.focus();
+  });
+  box.append(h('hr'), h('label', {}, label, file), h('p', { className: 'hint', textContent: hint }));
+  return box;
+}
+// Puts copies of a node after an item, and selects the first. fill(prefix, picture) sets what each copy shows.
+function insertAfter(key, node, from, pictures, fill) {
+  const { parent, entry, order } = place(key);
+  const ids = pictures.map(picture => {
+    const id = nextCopy();
+    copyItem(from, node, id + '/');
+    fill(id + '/', picture);
+    return id;
+  });
+  const i = order.indexOf(entry) + 1;
+  put('orders', parent, [...order.slice(0, i), ...ids.map(id => `${id}:${node.i}`), ...order.slice(i)]);
+  changed(parent);
+  select(`${ids[0]}/${inside(node).find(isPicture).i}`, true);
+}
+// Photo items such as those in a gallery: one picture and at most two short texts. Videos need more than a picture.
+const isPhoto = node => {
+  const all = inside(node);
+  return !isAdded(node) && all.filter(isPicture).length === 1 && all.filter(n => n.text).length <= 2 && !all.some(n => !n.text && getAttr(markup(n), 'data-video-id'));
+};
+const addToGroup = key => addPictures('Add new pictures here', 'They go after this one, in the same group. You can choose several at once.', pictures => {
+  const { node, prefix } = at(key), all = inside(node);
+  insertAfter(key, node, prefix, pictures, (to, { src, name }) => {
+    const pic = all.find(isPicture), words = all.findLast(n => n.text), around = all.find(n => !n.text && captionAttr(markup(n)));
+    const set = (n, change) => put('attrs', to + n.i, { ...ed.edits.attrs[to + n.i], ...change });
+    set(pic, pic.tag === 'img' ? { src, alt: name } : { background: src });
+    if (around) set(around, { caption: name });
+    if (words) put('texts', to + words.i, name);
+  });
+});
+// The frame answers with the blocks that have room below them. The smallest one is used.
+function offerBelow(spots) {
+  const spot = spots.find(k => !at(k).node.shared && !at(k).node.text && at(place(k).parent).node.kids.every(kid => !kid.text));
+  const old = panel.querySelector('.below');
+  if (!spot || !old) return;
+  old.replaceWith(addPictures('Add a picture below this', 'It goes under this part of the page, with its name below it.', pictures =>
+    insertAfter(spot, ed.model.spare, '', pictures, (to, { src, name }) => {
+      const [, pic, , words] = inside(ed.model.spare);
+      put('attrs', to + pic.i, { src, alt: name });
+      put('texts', to + words.i, name);
+    })));
+}
 const nextCopy = () => 'c' + (ed.copies = Math.max(ed.copies ?? 0, ...[...JSON.stringify(ed.edits).matchAll(/"c(\d+)[:/]/g)].map(m => +m[1])) + 1);
 
 function select(key, scroll, pictures = []) {
@@ -371,7 +504,7 @@ function select(key, scroll, pictures = []) {
   buttons();
   if (!key) {
     panel.replaceChildren(h('h2', { textContent: 'Click anything on the page' }),
-      h('p', { className: 'hint', textContent: 'Choose some text, a picture, a link or a button to change it. Press "All items" to find things that are hidden, such as slides.' }));
+      h('p', { className: 'hint', textContent: 'Choose some text, a picture, a link or a button to change it. You can also add new pictures next to it. Press "All items" to find things that are hidden, such as slides.' }));
     send({});
     return;
   }
@@ -413,7 +546,7 @@ function select(key, scroll, pictures = []) {
     const file = h('input', { type: 'file', accept: 'image/*' });
     file.onchange = async () => {
       if (!file.files[0]) return;
-      try { const src = await addPicture(file.files[0]); set({ [name]: src }); select(key); } catch (err) { problem(err.message); }
+      try { const src = await addPicture(file.files[0], ed.images); set({ [name]: src }); select(key); } catch (err) { problem(err.message); }
     };
     kids.push(h('img', { src: ed.images[now[name]] ? dataUrl(now[name]) : now[name], alt: '' }),
       h('label', {}, 'Choose a new picture', file));
@@ -453,7 +586,7 @@ function select(key, scroll, pictures = []) {
     ed.group = item;
     const { parent, entry, order } = place(item);
     const i = order.indexOf(entry), now = at(item), me = looks(now.node);
-    const same = j => order[j] !== undefined && looks(ed.model.nodes[order[j].split(':').at(-1)]) === me;
+    const same = j => order[j] !== undefined && (isAdded(now.node) || looks(ed.model.nodes[order[j].split(':').at(-1)]) === me);
     const apply = (next, then) => { remember(); put('orders', parent, next); changed(parent); select(then, true); };
     const swap = j => { const next = [...order]; [next[i], next[j]] = [next[j], next[i]]; apply(next, key); };
     const button = (label, on, job, cls) => { const b = action(label, job, cls); const run = b.onclick; b.disabled = !on; if (!on) b.onclick = null; else b.onclick = run; return b; };
@@ -470,8 +603,12 @@ function select(key, scroll, pictures = []) {
       groups[n + 1] && action('Choose the bigger block', () => showGroup(n + 1))));
     send({});
   };
+  const photos = groups.find(k => isPhoto(at(k).node));
   if (groups.length) kids.push(tools);
-  panel.replaceChildren(...(kids.length ? kids : [h('p', { className: 'hint', textContent: 'There is nothing to change here. Try clicking the words or the picture.' })]));
+  if (photos) kids.push(addToGroup(photos));
+  kids.push(h('div', { className: 'below' }));
+  if (kids.length === 1) kids.unshift(h('p', { className: 'hint', textContent: 'There is nothing to change here. Try clicking the words or the picture.' }));
+  panel.replaceChildren(...kids);
   if (groups.length) showGroup(0);
   send({ scroll });
 }
@@ -479,7 +616,12 @@ function select(key, scroll, pictures = []) {
 // Saves every picture as WebP and removes hidden details such as where a photo was taken.
 // Quality 1 keeps every pixel exactly (Chrome and Edge): right for PNG logos and drawings.
 // Photos start at a quality where no difference is visible, and drop only if the file is too big.
-async function addPicture(file) {
+// The service takes 12 new pictures and 8 MB at a time, so stop before the limit instead of when publishing.
+async function addPicture(file, images, alsoUsed = []) {
+  const used = Object.keys(images).filter(src => alsoUsed.includes(src) || JSON.stringify(ed?.edits.attrs ?? {}).includes(src));
+  const room = 7_500_000 - used.reduce((n, src) => n + images[src].length, 0);
+  const full = 'That is as many new pictures as one publish can hold. Publish these first, then add more.';
+  if (used.length >= 12) throw new Error(full);
   const bitmap = await createImageBitmap(file).catch(() => { throw new Error('This picture cannot be opened. Please use a JPEG, PNG or WebP picture.'); });
   const steps = [[2560, .92], [2560, .86], [1920, .9], [1920, .82], [1600, .8]];
   if (file.type === 'image/png') steps.unshift([2560, 1]);
@@ -497,7 +639,9 @@ async function addPicture(file) {
     const src = `assets/images/uploads/${hash}.webp`;
     let binary = '';
     for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-    ed.images[src] = btoa(binary);
+    const data = btoa(binary);
+    if (data.length > room) throw new Error(full);
+    images[src] = data;
     toast(`Picture ready: WebP, ${canvas.width} × ${canvas.height}, ${Math.round(blob.size / 1000)} KB.`);
     return src;
   }
