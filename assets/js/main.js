@@ -3,6 +3,8 @@
  * Master Interactive Scripts
  */
 
+const SCRIPTS = document.currentScript.src.replace(/[^/]*$/, '');
+
 // Smooth scrolling to a section can be cut off while the page loads, so finish the jump afterwards.
 window.addEventListener('load', () => {
   if (window.scrollY < 50) document.querySelector(':target')?.scrollIntoView({ behavior: 'instant' });
@@ -22,6 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initForms();
   initBackgroundVideo();
   initCopyrightYear();
+  initButtonLight();
+  initMotion();
 });
 
 /* ==========================================================================
@@ -502,4 +506,29 @@ function initBackgroundVideo() {
 function initCopyrightYear() {
   const text = document.querySelector('.footer-bottom div')?.firstChild;
   if (text) text.textContent = text.textContent.replace(/\b20\d\d\b/, new Date().getFullYear());
+}
+
+/* ==========================================================================
+   12. MOTION
+   ========================================================================== */
+/* Light under the cursor on buttons. */
+function initButtonLight() {
+  document.addEventListener('pointermove', (e) => {
+    const btn = e.target.closest?.('.btn');
+    if (!btn) return;
+    const box = btn.getBoundingClientRect();
+    btn.style.setProperty('--mx', `${e.clientX - box.left}px`);
+    btn.style.setProperty('--my', `${e.clientY - box.top}px`);
+  }, { passive: true });
+}
+
+/* Loaded from here so that no page needs its own script tags. */
+function initMotion() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'motion.js'].forEach(file => {
+    const script = document.createElement('script');
+    script.src = SCRIPTS + file;
+    script.async = false; // keeps this order
+    document.head.append(script);
+  });
 }
