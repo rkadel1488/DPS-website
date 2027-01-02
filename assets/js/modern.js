@@ -27,16 +27,14 @@ document.addEventListener('DOMContentLoaded', () => {
   ['play', 'pause'].forEach(name => video.addEventListener(name, showState));
   showState();
 
-  // Light under the cursor on buttons.
-  document.addEventListener('pointermove', (e) => {
-    const btn = e.target.closest?.('.btn');
-    if (!btn) return;
-    const box = btn.getBoundingClientRect();
-    btn.style.setProperty('--mx', `${e.clientX - box.left}px`);
-    btn.style.setProperty('--my', `${e.clientY - box.top}px`);
-  }, { passive: true });
-
   if (still) return;
+
+  // The 3D ridge comes after everything else, and never for visitors who save data.
+  if (!navigator.connection?.saveData) {
+    addEventListener('load', () => import('./hero-3d.js')
+      .then(({ startHero }) => startHero(document.querySelector('.intro'), video))
+      .catch(() => {})); // no 3D here: the video opening stays as it is
+  }
 
   // Partner logos: repeat the row so it can loop without a gap.
   const partners = document.querySelector('.partners-wrap');
@@ -52,35 +50,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   partners.append(track);
-
-  // Sections fade up once; neighbours follow each other.
-  const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
-    if (!isIntersecting) return;
-    seen.unobserve(target);
-    target.classList.add('seen');
-    // Then hand the element back to its own hover transitions.
-    setTimeout(() => target.classList.remove('reveal', 'seen'), 1600);
-  }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.section-header, .about-media-stack, .about-text-content, .stat-item, .bento-tile, .course-card, .video-card, .testimonial-card, .faq-item, .admission-form-wrap').forEach(el => {
-    el.style.setProperty('--d', `${Math.min([...el.parentElement.children].indexOf(el), 5) * 80}ms`);
-    el.classList.add('reveal');
-    seen.observe(el);
-  });
-
-  // Milestone line follows the scroll position.
-  const timeline = document.querySelector('.timeline');
-  const steps = [...timeline.children];
-  let queued = false;
-  const draw = () => {
-    queued = false;
-    const box = timeline.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - box.top) / (box.height + innerHeight * 0.25)));
-    timeline.style.setProperty('--p', p);
-    steps.forEach((step, i) => step.classList.toggle('ahead', p < i / steps.length));
-  };
-  addEventListener('scroll', () => {
-    if (!queued) { queued = true; requestAnimationFrame(draw); }
-  }, { passive: true });
-  addEventListener('resize', draw);
-  draw();
 });

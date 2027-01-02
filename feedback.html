@@ -142,10 +142,10 @@
   </aside>
 
   <!-- Page Banner -->
-  <section class="page-banner" style="background: linear-gradient(135deg, rgba(0, 76, 63, 0.95), rgba(15, 32, 67, 0.92)), url('assets/images/about-us.webp') center/cover no-repeat;">
+  <section class="page-banner" style="background: linear-gradient(135deg, rgba(0, 76, 63, 0.95), rgba(0, 38, 29, 0.92)), url('assets/images/about-us.webp') center/cover no-repeat;">
     <div class="container">
       <div class="banner-content">
-        <div class="badge" style="background: rgba(245, 166, 35, 0.2); color: var(--dps-gold-light); border: 1px solid var(--dps-gold); margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 50px; font-weight: 600;">
+        <div class="badge" style="background: rgba(245, 166, 35, 0.2); color: var(--dps-gold-light); border: 1px solid var(--dps-gold); margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 50px; font-weight: 600;">
           <i class="fa-solid fa-comments"></i> Continuous Improvement
         </div>
         <h1 class="page-banner-title">DPS Feedback &amp; Suggestions</h1>
@@ -171,69 +171,69 @@
         <!-- Main Form Card -->
         <div class="card" style="padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
           <div style="margin-bottom: 2rem;">
-            <h2 style="font-family: var(--font-heading); font-size: 1.8rem; color: var(--dps-primary); margin-bottom: 0.5rem;">Feedback Details</h2>
-            <p style="color: var(--text-muted); font-size: 0.95rem;">Please complete the form below. Your insights help us serve our students and parent community better.</p>
+            <h2 style="font-family: var(--font-heading); font-size: var(--text-2xl); color: var(--dps-primary); margin-bottom: 0.5rem;">Feedback Details</h2>
+            <p style="color: var(--text-muted); font-size: var(--text-base);">Please complete the form below. Your insights help us serve our students and parent community better.</p>
           </div>
 
           <form id="feedbackForm" method="post" data-form="Feedback">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
               <div>
-                <label for="fbName" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Full Name *</label>
+                <label for="fbName" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: var(--text-sm);">Full Name *</label>
                 <input type="text" id="fbName" name="Name" required class="form-input" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit;">
               </div>
               <div>
-                <label for="fbAddress" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Address / Location *</label>
+                <label for="fbAddress" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: var(--text-sm);">Address / Location *</label>
                 <input type="text" id="fbAddress" name="Address" required class="form-input" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit;">
               </div>
             </div>
 
             <!-- Question 1: First visit -->
-            <div style="margin-bottom: 1.5rem; padding: 1.25rem; background: var(--bg-alt); border-radius: var(--radius-sm);">
-              <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: 0.95rem;">Is this your first visit to our school website?</label>
+            <div style="margin-bottom: 1.5rem; padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius-sm);">
+              <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: var(--text-base);">Is this your first visit to our school website?</label>
               <div style="display: flex; gap: 2rem;">
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-base);">
                   <input type="radio" name="First visit" value="Yes" checked> Yes
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-base);">
                   <input type="radio" name="First visit" value="No"> No
                 </label>
               </div>
             </div>
 
             <!-- Question 2: Found what needed -->
-            <div style="margin-bottom: 1.5rem; padding: 1.25rem; background: var(--bg-alt); border-radius: var(--radius-sm);">
-              <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: 0.95rem;">Did you find what you needed?</label>
+            <div style="margin-bottom: 1.5rem; padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius-sm);">
+              <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: var(--text-base);">Did you find what you needed?</label>
               <div style="display: flex; gap: 2rem; margin-bottom: 0.75rem;">
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-base);">
                   <input type="radio" name="Found what they needed" value="Yes" checked onchange="toggleMissing(false)"> Yes
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-base);">
                   <input type="radio" name="Found what they needed" value="No" onchange="toggleMissing(true)"> No
                 </label>
               </div>
               <div id="missingContainer" style="display: none; margin-top: 0.75rem;">
-                <label for="fbMissing" style="display: block; font-weight: 500; font-size: 0.85rem; margin-bottom: 0.35rem; color: var(--text-muted);">What information were you seeking?</label>
-                <textarea id="fbMissing" name="What was missing" rows="2" class="form-textarea" placeholder="Help us understand what was missing..." style="width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem;"></textarea>
+                <label for="fbMissing" style="display: block; font-weight: 500; font-size: var(--text-sm); margin-bottom: 0.25rem; color: var(--text-muted);">What information were you seeking?</label>
+                <textarea id="fbMissing" name="What was missing" rows="2" class="form-textarea" placeholder="Help us understand what was missing..." style="width: 100%; padding: 0.5rem 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: var(--text-sm);"></textarea>
               </div>
             </div>
 
             <!-- Question 3: Ease of navigation -->
-            <div style="margin-bottom: 1.5rem; padding: 1.25rem; background: var(--bg-alt); border-radius: var(--radius-sm);">
-              <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: 0.95rem;">How easy was it to find information?</label>
+            <div style="margin-bottom: 1.5rem; padding: 1.5rem; background: var(--bg-alt); border-radius: var(--radius-sm);">
+              <label style="display: block; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-main); font-size: var(--text-base);">How easy was it to find information?</label>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); gap: 0.5rem;">
-                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-sm);">
                   <input type="radio" name="Ease of use" value="Very Easy" checked> Very Easy
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-sm);">
                   <input type="radio" name="Ease of use" value="Easy"> Easy
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-sm);">
                   <input type="radio" name="Ease of use" value="Neutral"> Neutral
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-sm);">
                   <input type="radio" name="Ease of use" value="Difficult"> Difficult
                 </label>
-                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-size: 0.85rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: var(--text-sm);">
                   <input type="radio" name="Ease of use" value="Very Hard"> Very Hard
                 </label>
               </div>
@@ -241,14 +241,14 @@
 
             <!-- Detailed Message -->
             <div style="margin-bottom: 1.5rem;">
-              <label for="fbMessage" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Detailed Message / Feedback *</label>
-              <textarea id="fbMessage" name="Message" required rows="4" class="form-textarea" placeholder="Write your experience, thoughts, or inquiries..." style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;"></textarea>
+              <label for="fbMessage" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: var(--text-sm);">Detailed Message / Feedback *</label>
+              <textarea id="fbMessage" name="Message" required rows="4" class="form-textarea" placeholder="Write your experience, thoughts, or inquiries..." style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: var(--text-base);"></textarea>
             </div>
 
             <!-- Suggestions -->
-            <div style="margin-bottom: 1.75rem;">
-              <label for="fbSuggestions" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem;">Suggestions for Us</label>
-              <textarea id="fbSuggestions" name="Suggestions" rows="3" class="form-textarea" placeholder="Any ideas or improvements you'd like to see?" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 0.95rem;"></textarea>
+            <div style="margin-bottom: 2rem;">
+              <label for="fbSuggestions" style="display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); font-size: var(--text-sm);">Suggestions for Us</label>
+              <textarea id="fbSuggestions" name="Suggestions" rows="3" class="form-textarea" placeholder="Any ideas or improvements you'd like to see?" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: var(--text-base);"></textarea>
             </div>
 
             <!-- Submit Button -->
@@ -256,37 +256,37 @@
               <button type="submit" class="btn btn-primary btn-lg" style="min-width: 200px;">
                 <i class="fa-solid fa-paper-plane" style="margin-right: 0.5rem;"></i> SEND FEEDBACK
               </button>
-              <span style="color: var(--text-muted); font-size: 0.85rem;">
+              <span style="color: var(--text-muted); font-size: var(--text-sm);">
                 <i class="fa-solid fa-envelope-open-text" style="color: var(--dps-primary);"></i> Sent directly to: <strong><a href="mailto:tn.dps2026@gmail.com">tn.dps2026@gmail.com</a></strong>
               </span>
             </div>
           </form>
 
           <!-- Success Alert Card -->
-          <div id="feedbackSuccess" style="display: none; margin-top: 1.5rem; padding: 1.5rem; background: #ecfdf5; border: 1px solid #10b981; border-radius: var(--radius-md); text-align: center;">
-            <i class="fa-solid fa-circle-check" style="font-size: 2.5rem; color: #10b981; margin-bottom: 0.75rem;"></i>
-            <h3 style="color: #065f46; font-size: 1.3rem; margin-bottom: 0.5rem;">Message Sent!</h3>
-            <p style="color: #047857; margin-bottom: 1rem;">Thank you for your feedback. We truly appreciate your input and will review it promptly.</p>
+          <div id="feedbackSuccess" style="display: none; margin-top: 1.5rem; padding: 1.5rem; background: var(--dps-green-light); border: 1px solid var(--dps-green-accent); border-radius: var(--radius-md); text-align: center;">
+            <i class="fa-solid fa-circle-check" style="font-size: var(--text-3xl); color: var(--dps-green-accent); margin-bottom: 0.75rem;"></i>
+            <h3 style="color: var(--dps-green-dark); font-size: var(--text-lg); margin-bottom: 0.5rem;">Message Sent!</h3>
+            <p style="color: var(--dps-green-medium); margin-bottom: 1rem;">Thank you for your feedback. We truly appreciate your input and will review it promptly.</p>
             <button onclick="resetFeedbackForm()" class="btn btn-outline btn-sm">Send Another Response</button>
           </div>
         </div>
 
         <!-- School Info Side Card -->
         <div style="display: flex; flex-direction: column; gap: 2rem;">
-          <div class="card" style="padding: 2rem; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--dps-primary), #00362c); color: #fff;">
-            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--dps-gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+          <div class="card" style="padding: 2rem; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--dps-primary), var(--dps-green-dark)); color: #fff;">
+            <h3 style="font-family: var(--font-heading); font-size: var(--text-lg); color: var(--dps-gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
               <i class="fa-solid fa-school"></i> SCHOOL INFO
             </h3>
 
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
               <div>
-                <span style="color: rgba(255,255,255,0.7); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem;">Location</span>
-                <div style="font-weight: 500; font-size: 0.95rem;">Delhi Public School<br>Biratnagar - 5, Morang, Nepal</div>
+                <span style="color: rgba(255,255,255,0.7); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem;">Location</span>
+                <div style="font-weight: 500; font-size: var(--text-base);">Delhi Public School<br>Biratnagar - 5, Morang, Nepal</div>
               </div>
 
               <div>
-                <span style="color: rgba(255,255,255,0.7); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem;">Call Us</span>
-                <div style="font-weight: 600; font-size: 0.95rem;">
+                <span style="color: rgba(255,255,255,0.7); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem;">Call Us</span>
+                <div style="font-weight: 600; font-size: var(--text-base);">
                   <a href="tel:+9779820756625" style="color: #fff; text-decoration: none;">+977 9820756625</a><br>
                   <a href="tel:+9779820756602" style="color: #fff; text-decoration: none;">+977 9820756602</a><br>
                   <a href="tel:+9779820756608" style="color: #fff; text-decoration: none;">+977 9820756608</a>
@@ -294,16 +294,16 @@
               </div>
 
               <div>
-                <span style="color: rgba(255,255,255,0.7); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem;">Email</span>
-                <div style="font-weight: 500; font-size: 0.95rem;">
+                <span style="color: rgba(255,255,255,0.7); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem;">Email</span>
+                <div style="font-weight: 500; font-size: var(--text-base);">
                   <a href="mailto:tn.dps2026@gmail.com" style="color: var(--dps-gold); text-decoration: none;">tn.dps2026@gmail.com</a><br>
                   <a href="mailto:biratnagardps@gmail.com" style="color: var(--dps-gold); text-decoration: none;">biratnagardps@gmail.com</a>
                 </div>
               </div>
 
               <div>
-                <span style="color: rgba(255,255,255,0.7); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.5rem;">Connect With Us</span>
-                <div style="display: flex; gap: 0.6rem;">
+                <span style="color: rgba(255,255,255,0.7); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.5rem;">Connect With Us</span>
+                <div style="display: flex; gap: 0.5rem;">
                   <a href="https://www.facebook.com/DPSBRT024" target="_blank" rel="noopener" style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                   <a href="https://www.youtube.com/@dpsbrt024" target="_blank" rel="noopener" style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
                   <a href="https://www.instagram.com/dpsbiratnagar/" target="_blank" rel="noopener" style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -314,12 +314,12 @@
           </div>
 
           <!-- Quote Card -->
-          <div class="card" style="padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--border-color);">
-            <i class="fa-solid fa-quote-left" style="font-size: 1.5rem; color: var(--dps-gold); margin-bottom: 0.75rem;"></i>
-            <p style="font-family: var(--font-serif); font-size: 0.95rem; font-style: italic; line-height: 1.6; color: var(--text-main); margin-bottom: 0.75rem;">
+          <div class="card" style="padding: 2rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--border-color);">
+            <i class="fa-solid fa-quote-left" style="font-size: var(--text-xl); color: var(--dps-gold); margin-bottom: 0.75rem;"></i>
+            <p style="font-family: var(--font-serif); font-size: var(--text-base); font-style: italic; line-height: 1.6; color: var(--text-main); margin-bottom: 0.75rem;">
               "We groom our students in such a way that they can make their own way in their respective fields of culture, sports &amp; academics as future leaders."
             </p>
-            <span style="font-size: 0.8rem; font-weight: 700; color: var(--dps-primary); text-transform: uppercase;">DPS Biratnagar Leadership</span>
+            <span style="font-size: var(--text-sm); font-weight: 700; color: var(--dps-primary); text-transform: uppercase;">DPS Biratnagar Leadership</span>
           </div>
         </div>
 
@@ -335,7 +335,7 @@
           <a href="index.html" class="brand-logo-wrap">
             <img src="assets/images/dps-crest.webp" alt="DPS Logo" style="height: 48px;">
             <span>
-              <span class="brand-title" style="color: #fff; font-size: 1.1rem;">Delhi Public School</span>
+              <span class="brand-title" style="color: #fff; font-size: var(--text-base);">Delhi Public School</span>
               <span class="brand-subtitle" style="color: var(--dps-gold);">Biratnagar</span>
             </span>
           </a>
@@ -377,7 +377,7 @@
         </div>
         <div>
           <h4 class="footer-col-title">Admissions 2026-27</h4>
-          <p style="color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 1rem;">Limited seats available for CBSE and Nepal Board streams.</p>
+          <p style="color: rgba(255,255,255,0.75); font-size: var(--text-sm); margin-bottom: 1rem;">Limited seats available for CBSE and Nepal Board streams.</p>
           <a href="admissions.html" class="btn btn-accent btn-sm" style="width: 100%;"><i class="fa-solid fa-file-signature"></i> Apply Online</a>
         </div>
       </div>
