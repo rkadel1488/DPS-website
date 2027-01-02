@@ -29,13 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (still) return;
 
-  // The 3D ridge comes after everything else, and never for visitors who save data.
-  if (!navigator.connection?.saveData) {
-    addEventListener('load', () => import('./hero-3d.js')
-      .then(({ startHero }) => startHero(document.querySelector('.intro'), video))
-      .catch(() => {})); // no 3D here: the video opening stays as it is
-  }
-
   // Partner logos: repeat the row so it can loop without a gap.
   const partners = document.querySelector('.partners-wrap');
   const track = document.createElement('div');
